@@ -20,6 +20,23 @@ The account side is set up once by the maintainer and is not part of this reposi
   `GITHUB_TOKEN`. The package is created private on the first push and has to be made public
   once, or nobody else can pull it. The image's `source` label links it to this repository.
 
+## When to release
+
+A release ships what reached `main`, at one of two paces:
+
+- **As soon as the fix is ready:** a vulnerability in a published version (through a private
+  advisory, see [SECURITY.md](../SECURITY.md)), a release that broke installs or brought a
+  regression, and a dependency or base-image update that fixes a HIGH or CRITICAL vulnerability.
+  The [weekly image scan](../.github/workflows/image-scan.yml) applies the release gate to the
+  published image and turns red when the image needs such a release.
+- **On a four-week cycle:** dependency refreshes, new base-image digests and other changes wait
+  under `[Unreleased]` in the [changelog](../CHANGELOG.md) and ship together, no more than four
+  weeks after the oldest of them reached `main`. A minor release with new features can ship when
+  its spec is done, and takes everything that was waiting with it.
+
+Changes to development dependencies, CI or documentation alone do not make a release; they ship
+with the next one.
+
 ## Every release
 
 1. **Dry run.** *Actions → Release → Run workflow* publishes the build to TestPyPI and never
