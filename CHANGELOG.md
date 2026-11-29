@@ -11,10 +11,21 @@ first release and contains `v0.1` to `v0.20`, and `v0.21` (the HAR import) and `
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-11-29
+
+A patch release that refreshes the locked dependencies and moves the dashboard image to Node.js
+26.13.1, a security release. It is backward compatible with [docs/stability.md](docs/stability.md):
+no CLI option, exit code, configuration key, check id or JSON report field changes.
+
 ### Changed
 
 - The dashboard image of the Docker Compose stack starts from Node.js 26.13.1, a security release,
   up from 26.13.0: the `node:26-alpine` base image in `web/Dockerfile` moves to its current digest.
+- The locked dependencies move to their latest releases older than seven days. The container
+  image gets `certifi` 2026.11.20, Pydantic 2.14.4 and Typer 0.29.2, and the Docker Compose stack
+  also gets FastAPI 0.165.0 in its Web API and TanStack Query 5.108.2 in its dashboard. The
+  package's dependency ranges do not change: an install from PyPI resolves the same ranges as
+  before.
 
 ## [1.9.0] - 2026-11-27
 
@@ -1211,7 +1222,8 @@ confirmed against a per-request baseline)
 - A security policy with private vulnerability reporting, a code of conduct, and the
   [stability policy](docs/stability.md).
 
-[Unreleased]: https://github.com/ryanvmorais/webvigil/compare/v1.9.0...HEAD
+[Unreleased]: https://github.com/ryanvmorais/webvigil/compare/v1.9.1...HEAD
+[1.9.1]: https://github.com/ryanvmorais/webvigil/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/ryanvmorais/webvigil/compare/v1.8.2...v1.9.0
 [1.8.2]: https://github.com/ryanvmorais/webvigil/compare/v1.8.1...v1.8.2
 [1.8.1]: https://github.com/ryanvmorais/webvigil/compare/v1.8.0...v1.8.1
