@@ -11,6 +11,11 @@ first release and contains `v0.1` to `v0.20`, and `v0.21` (the HAR import) and `
 
 ## [Unreleased]
 
+### Changed
+
+- The dashboard image of the Docker Compose stack starts from Node.js 26.13.1, a security release,
+  up from 26.13.0: the `node:26-alpine` base image in `web/Dockerfile` moves to its current digest.
+
 ## [1.9.0] - 2026-11-27
 
 A minor release that hardens what a scan sends and what it shows. One filter decides, in every
