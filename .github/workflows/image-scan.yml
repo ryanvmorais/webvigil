@@ -1,0 +1,45 @@
+# Weekly scan of the published container image (ghcr.io/ryanvmorais/webvigil:latest).
+# CI and the release workflow scan the image they build, but nothing watched the image users
+# pull: a vulnerability published after the last release went unnoticed until the next one.
+# Dependency refreshes wait for the next scheduled release (docs/releasing.md), so this run is
+# what tells a waiting refresh from an urgent one.
+#
+# It applies the release gate (HIGH or CRITICAL with a fix available) to the image that is live.
+# A red run = the published image would no longer pass that gate; the answer is a patch release,
+# which rebuilds the image on the current base and lock. GitHub emails whoever last edited the cron.
+#
+# The package is public, so the image is pulled anonymously and the job needs no token beyond
+# reading the repository. It scans the linux/amd64 image, as the release gate does.
+#
+# Actions are pinned by commit SHA, with the version in the comment: a tag can be moved after
+# publication, a SHA cannot. Dependabot (github-actions) updates the SHA and the comment together.
+name: Weekly image scan
+
+on:
+  schedule:
+    # Monday 09:00 in Sao Paulo (UTC-3): after Sunday's Dependabot PRs, with the weekly pip-audit.
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+
+# One run at a time; a manual dispatch mid-week does not stack with the scheduled one.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    name: Trivy (published image)
+    runs-on: ubuntu-26.04
+    # A normal run takes a few minutes; the cap stops a stuck job from burning the quota.
+    timeout-minutes: 15
+    steps:
+      - name: Scan the published image for known vulnerabilities
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ghcr.io/ryanvmorais/webvigil:latest
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
