@@ -23,7 +23,7 @@ Web UI (podem ter i18n depois — o produto ainda não define público-alvo de i
   `cryptography`, `selectolax`, `packaging`.
 - **Web API (extra `web`):** `fastapi`, `uvicorn`, `sqlmodel`+`alembic` (SQLite), `argon2-cffi`, `pyjwt`, `python-multipart`.
 - **Web UI:** `web/` — Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4 + shadcn/ui + TanStack Query, gerido por `pnpm` (Node 26; `engines` em `web/package.json`; a imagem do Node 26 não traz o `corepack`, então o `web/Dockerfile` instala o pnpm da versão do `packageManager` com `npm install -g`).
-- **Qualidade:** `ruff` → `black` → `mypy` (strict) → `import-linter` → `pytest` (`asyncio_mode=auto`).
+- **Qualidade:** `ruff` → `black` → `mypy` (strict) → `import-linter` → `pytest` (`asyncio_mode=auto`). O `.githooks/pre-commit` roda o portão (Python fora de `web/`, front em `web/`) e aborta o commit na primeira falha; ative uma vez por clone com `git config core.hooksPath .githooks` e nunca pule com `--no-verify`.
 
 O que cada peça faz, por que foi escolhida contra a alternativa, e o que estudar: [`docs/stack.md`](docs/stack.md).
 
