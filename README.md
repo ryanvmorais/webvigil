@@ -456,6 +456,8 @@ pnpm install && pnpm lint && pnpm format:check && pnpm typecheck && pnpm test &&
 pnpm test:e2e
 ```
 
+The gate is versioned in `.githooks/pre-commit`: turn it on once per clone with `git config core.hooksPath .githooks`. It runs the Python checks when a commit touches anything outside `web/`, the web checks when it touches `web/`, and stops the commit at the first failure.
+
 See [docs/](docs/) for architecture, [the stack and why each piece was chosen](docs/stack.md), and a guide to writing your own checks.
 
 ---

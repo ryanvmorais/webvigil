@@ -460,6 +460,8 @@ pnpm install && pnpm lint && pnpm format:check && pnpm typecheck && pnpm test &&
 pnpm test:e2e
 ```
 
+O portão está versionado em `.githooks/pre-commit`: ative-o uma vez por clone com `git config core.hooksPath .githooks`. Ele roda as checagens de Python quando o commit mexe em algo fora de `web/`, as do front quando mexe em `web/`, e para o commit na primeira falha.
+
 Veja [docs/](docs/) para a arquitetura, [a stack e por que cada peça foi escolhida](docs/stack.md)
 e um guia para escrever seus próprios checks.
 
