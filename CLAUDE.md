@@ -182,6 +182,15 @@ no CI. `webvigil.cli` e `webvigil.api` não se importam. A Web UI só fala com a
 ## Fluxo de trabalho
 
 - **Spec-driven development.** Specs em `specs/NNN-nome/` (requirements → design → tasks → implementação), com portão de aprovação humana em cada fase. Convenções e roadmap em [`specs/README.md`](specs/README.md).
+- **Issue, PR ou spec, conforme o tamanho da mudança:**
+  - **Simples** (escopo evidente pelo diff, sem decisão a discutir: texto, docs, dependência, CI,
+    correção pontual): direto num PR.
+  - **Complexa** (pede contexto, tem mais de uma solução, muda comportamento visível ou cabe em
+    mais de um PR): uma issue antes, e o PR a fecha com `Closes #N`.
+  - **Grande** (funcionalidade nova, arquitetura, contrato público, migração): uma spec, como no
+    item acima, acompanhada por uma issue.
+
+  Na dúvida, o nível de cima.
 - Estado: as specs `001` a `027` estão **concluídas**; escopo, issue e entrega de cada uma na tabela "Roadmap" do [`specs/README.md`](specs/README.md), e o que cada versão trouxe no [`CHANGELOG.md`](CHANGELOG.md). Os limites (detecção cega/OAST, request smuggling, YAML no `--openapi`) estão em "Scope and limitations" do [`README.md`](README.md).
 - **Releases:** PyPI, `ghcr.io/ryanvmorais/webvigil` e GitHub Releases desde a `v1.0.0`. Como cortar uma versão e o molde das notas: [`docs/releasing.md`](docs/releasing.md); compatibilidade: [`docs/stability.md`](docs/stability.md). ⚠️ Toda mudança visível ao usuário entra em `[Unreleased]` do [`CHANGELOG.md`](CHANGELOG.md) **no mesmo PR**. ⚠️ Ao subir a versão, rode `uv run python scripts/dump-openapi.py` e `pnpm gen:api` (o `web/openapi.json` carrega `info.version`). ⚠️ `schema_version` (`SCHEMA_VERSION` em `core/result.py`): campo novo mantém; remover, renomear ou retipar sobe a versão e é major. O engine usa só o backend Lexbor do `selectolax` (`selectolax.lexbor`). Publicar uma versão é ato do mantenedor.
 - Commits em inglês, padrão Conventional Commits.
