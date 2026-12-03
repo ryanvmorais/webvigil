@@ -11,6 +11,11 @@ first release and contains `v0.1` to `v0.20`, and `v0.21` (the HAR import) and `
 
 ## [Unreleased]
 
+### Changed
+
+- The README title shows the logo in white on a slate square, the colour of the WebVigil site and
+  dashboard.
+
 ## [1.9.1] - 2026-11-29
 
 A patch release that refreshes the locked dependencies and moves the dashboard image to Node.js

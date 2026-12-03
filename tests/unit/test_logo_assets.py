@@ -1,11 +1,11 @@
 """
-The WebVigil logo is one drawing in four files, and the four must stay the same drawing.
+The WebVigil logo is one drawing in five files, and the five must stay the same drawing.
 
-The path is written in the README asset, the dashboard's app icon, the dashboard's ``Logo``
-component and the HTML report template. Isolation: the tests only read those four files from the
-source tree (no render, no network). Every tree that holds ``tests/`` holds the four files too (a
-clone or a source archive; the sdist and the wheel carry no tests), so a missing file is a failure:
-a rename that the tests did not follow, never a reason to skip.
+The path is written in the logo asset, the README title icon, the dashboard's app icon, the
+dashboard's ``Logo`` component and the HTML report template. Isolation: the tests only read those
+five files from the source tree (no render, no network). Every tree that holds ``tests/`` holds the
+five files too (a clone or a source archive; the sdist and the wheel carry no tests), so a missing
+file is a failure: a rename that the tests did not follow, never a reason to skip.
 """
 
 from __future__ import annotations
@@ -23,11 +23,12 @@ import pytest
 # ``tests/unit/`` is two levels below the repository root.
 _ROOT = Path(__file__).resolve().parents[2]
 _ASSET = _ROOT / "assets" / "webvigil-web-vulnerability-scanner-logo.svg"
+_README_ICON = _ROOT / "assets" / "webvigil-web-vulnerability-scanner-icon.svg"
 _ICON = _ROOT / "web" / "src" / "app" / "icon.svg"
 _COMPONENT = _ROOT / "web" / "src" / "components" / "logo.tsx"
 _TEMPLATE = _ROOT / "src" / "webvigil" / "reporting" / "templates" / "report.html.j2"
-# The four files that hold the drawing, each checked for presence by name.
-_FILES = (_ASSET, _ICON, _COMPONENT, _TEMPLATE)
+# The five files that hold the drawing, each checked for presence by name.
+_FILES = (_ASSET, _README_ICON, _ICON, _COMPONENT, _TEMPLATE)
 
 
 # ---------------------------------------------------------------------------
@@ -74,10 +75,11 @@ def test_each_logo_file_is_where_the_tests_read_it(file: Path) -> None:
     assert file.is_file(), f"{file.relative_to(_ROOT)} is missing: update the path in this test"
 
 
-def test_the_four_files_draw_the_same_path() -> None:
-    """The asset, the app icon, the component and the report template hold one path."""
+def test_the_five_files_draw_the_same_path() -> None:
+    """The asset, the README icon, the app icon, the component and the report template agree."""
     reference = _path_of_svg(_ASSET)
 
+    assert _path_of_svg(_README_ICON) == reference
     assert _path_of_svg(_ICON) == reference
     assert _path_of_svg(_TEMPLATE) == reference
     assert _path_of_component() == reference
