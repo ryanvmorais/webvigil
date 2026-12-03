@@ -1,4 +1,4 @@
-# <img align="bottom" alt="Logotipo do WebVigil: uma janela de navegador com um olho aberto" src="assets/webvigil-web-vulnerability-scanner-logo.svg" width="35"> WebVigil
+# <img align="absmiddle" alt="Logotipo do WebVigil: uma janela de navegador com um olho aberto" src="assets/webvigil-web-vulnerability-scanner-icon.svg" width="30"> WebVigil
 
 [English](README.md) · **Português (Brasil)**
 
