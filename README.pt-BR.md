@@ -32,9 +32,9 @@ e um **dashboard web** opcional, construído sobre o mesmo engine.
 ![WebVigil: um scan do app de teste que vem junto, no Modo Ativo: o aviso de autorização, a tabela com a contagem por severidade e uma linha colorida por achado](assets/cli-scan-demo.svg)
 
 *Uma execução real contra o app de teste que vem junto, mantida na primeira tela por `| head -40`.
-O comando é digitado para a gravação e a espera no meio é cortada (o app de teste tem casos
-lentos, por tempo, então o scan real leva cerca de um minuto e meio). A origem está em
-[`assets/cli-scan-demo.cast`](assets/cli-scan-demo.cast); reproduza com `asciinema play`.*
+O app de teste tem casos lentos, por tempo, então o scan real leva cerca de um minuto e meio. A
+origem está em [`assets/cli-scan-demo.cast`](assets/cli-scan-demo.cast); reproduza com
+`asciinema play`.*
 
 ## Instalação
 

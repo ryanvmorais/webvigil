@@ -33,9 +33,8 @@ optional **web dashboard** built on top of the same engine.
 
 ![WebVigil: a scan of the bundled test app in Active Mode: the authorization banner, the severity-count table and one coloured line per finding](assets/cli-scan-demo.svg)
 
-*A real run against the bundled test app, kept to its first screen by `| head -40`. The command
-is typed for the recording and the wait in the middle is cut (the test app has slow, time-based
-cases, so the real scan takes about a minute and a half). The source is
+*A real run against the bundled test app, kept to its first screen by `| head -40`. The test app
+has slow, time-based cases, so the real scan takes about a minute and a half. The source is
 [`assets/cli-scan-demo.cast`](assets/cli-scan-demo.cast); play it with `asciinema play`.*
 
 ## Install
