@@ -15,6 +15,9 @@ first release and contains `v0.1` to `v0.20`, and `v0.21` (the HAR import) and `
 
 - The README title shows the logo in white on a slate square, the colour of the WebVigil site and
   dashboard.
+- The README shows the dashboard as a short animation, from a scan's findings through a search and
+  a minimum severity to a finding opened on its evidence, with a still image for readers who
+  prefer reduced motion.
 
 ## [1.9.1] - 2026-11-29
 
