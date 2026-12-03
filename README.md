@@ -303,7 +303,10 @@ A Next.js dashboard for the Web API: first-run setup, login, scan history, a new
 scan detail with filterable findings, report preview and download, the check catalogue, and
 a settings screen. It is a thin client of the API — it never talks to the engine.
 
-![WebVigil dashboard (optional web UI): a scan's detail page with its findings narrowed by a search and by Minimum severity Medium, the first finding opened on its evidence, and the count of findings shown](assets/webvigil-dashboard-scan-detail-findings-by-severity-1-8.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/ryanvmorais/webvigil/main/assets/webvigil-dashboard-findings-search-filter-evidence-1-9-still.png">
+  <img alt="WebVigil dashboard (optional web UI), in four steps: a scan's 28 findings, a search for 'session' that leaves 8, Minimum severity Medium that leaves 2, and the first one opened on its evidence, with the token in the URL masked" src="https://raw.githubusercontent.com/ryanvmorais/webvigil/main/assets/webvigil-dashboard-findings-search-filter-evidence-1-9.gif">
+</picture>
 
 On a scan's page the findings are listed most severe first, 50 at a time. **Load more** adds the
 next 50, and the line under the table says how many of the total are on screen. The arrow at the
