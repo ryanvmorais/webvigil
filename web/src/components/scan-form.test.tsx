@@ -1,8 +1,16 @@
+/**
+ * The new-scan form: validation, the request body it sends, and the redirect to the new scan. The
+ * API answers through MSW and each test reads the body it posted; `next/navigation` is a hoisted
+ * stand-in that records the redirect; the Radix-based `FieldSelect` is swapped for a native
+ * `<select>`, which jsdom can drive with one change event.
+ */
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
+import type { ComponentProps } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { FieldSelect } from "@/components/field-select";
 import { ScanForm } from "@/components/scan-form";
 import { makeCheck } from "@/test/fixtures";
 import { server } from "@/test/msw/server";
@@ -24,7 +32,13 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 vi.mock("@/components/field-select", () => ({
-  FieldSelect: ({ label, value, onValueChange, options, id }: any) => (
+  FieldSelect: ({
+    label,
+    value,
+    onValueChange,
+    options,
+    id,
+  }: ComponentProps<typeof FieldSelect>) => (
     <select
       aria-label={label}
       id={id}
@@ -134,7 +148,7 @@ describe("ScanForm", () => {
 
   it("submits a valid passive scan and routes to its detail view", async () => {
     const user = userEvent.setup();
-    let body: any;
+    let body: unknown;
     server.use(
       http.post("*/api/scans", async ({ request }) => {
         body = await request.json();

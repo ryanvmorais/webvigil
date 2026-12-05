@@ -1,3 +1,8 @@
+/**
+ * The findings table: the order it is given, the expandable rows, the links it allows, and the
+ * escaping of invisible and bidirectional characters from the scanned site. Plain renders with
+ * fixture findings, nothing mocked.
+ */
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";

@@ -1,10 +1,18 @@
+/**
+ * The scan detail page: the header, the findings list and its paging and search, cancelling,
+ * and the refetch when a polled scan ends. The API answers through MSW; `next/navigation` is
+ * a hoisted stand-in each test can steer; `ConfirmButton` confirms on one click; the toasts,
+ * the report menu and the preview are stubs, since their own tests cover them.
+ */
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
+import type { ComponentProps } from "react";
 import { toast } from "sonner";
 import { describe, expect, it, vi } from "vitest";
 
 import ScanDetailPage from "@/app/(app)/scans/[id]/page";
+import type { ConfirmButton } from "@/components/confirm-button";
 import { keys } from "@/lib/query-keys";
 import { makeFinding, makeScanOut, makeTechnology } from "@/test/fixtures";
 import { server } from "@/test/msw/server";
@@ -29,7 +37,7 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => searchParams.value,
 }));
 vi.mock("@/components/confirm-button", () => ({
-  ConfirmButton: ({ label, onConfirm, disabled }: any) => (
+  ConfirmButton: ({ label, onConfirm, disabled }: ComponentProps<typeof ConfirmButton>) => (
     <button type="button" onClick={onConfirm} disabled={disabled}>
       {label}
     </button>
