@@ -306,8 +306,8 @@ relatório, o catálogo de checks e uma tela de configurações. É um cliente f
 fala com o engine.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/ryanvmorais/webvigil/main/assets/webvigil-dashboard-findings-search-filter-evidence-1-9-still.png">
-  <img alt="Dashboard do WebVigil (interface web opcional), em quatro passos: os 28 achados de um scan, a busca por 'session', que deixa 8, a severidade mínima Medium, que deixa 2, e o primeiro aberto na evidência, com o token da URL mascarado" src="https://raw.githubusercontent.com/ryanvmorais/webvigil/main/assets/webvigil-dashboard-findings-search-filter-evidence-1-9.gif">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/ryanvmorais/webvigil/main/assets/webvigil-dashboard-findings-search-filter-evidence-1-10-still.png">
+  <img alt="Dashboard do WebVigil (interface web opcional), em quatro passos: os 28 achados de um scan, a busca por 'session', que deixa 8, a severidade mínima Medium, que deixa 2, e o primeiro aberto na evidência, com o token da URL mascarado" src="https://raw.githubusercontent.com/ryanvmorais/webvigil/main/assets/webvigil-dashboard-findings-search-filter-evidence-1-10.gif">
 </picture>
 
 Na página de um scan, os achados aparecem do mais grave para o menos grave, 50 de cada vez. O

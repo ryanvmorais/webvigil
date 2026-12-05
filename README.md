@@ -303,8 +303,8 @@ scan detail with filterable findings, report preview and download, the check cat
 a settings screen. It is a thin client of the API — it never talks to the engine.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/ryanvmorais/webvigil/main/assets/webvigil-dashboard-findings-search-filter-evidence-1-9-still.png">
-  <img alt="WebVigil dashboard (optional web UI), in four steps: a scan's 28 findings, a search for 'session' that leaves 8, Minimum severity Medium that leaves 2, and the first one opened on its evidence, with the token in the URL masked" src="https://raw.githubusercontent.com/ryanvmorais/webvigil/main/assets/webvigil-dashboard-findings-search-filter-evidence-1-9.gif">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/ryanvmorais/webvigil/main/assets/webvigil-dashboard-findings-search-filter-evidence-1-10-still.png">
+  <img alt="WebVigil dashboard (optional web UI), in four steps: a scan's 28 findings, a search for 'session' that leaves 8, Minimum severity Medium that leaves 2, and the first one opened on its evidence, with the token in the URL masked" src="https://raw.githubusercontent.com/ryanvmorais/webvigil/main/assets/webvigil-dashboard-findings-search-filter-evidence-1-10.gif">
 </picture>
 
 On a scan's page the findings are listed most severe first, 50 at a time. **Load more** adds the
