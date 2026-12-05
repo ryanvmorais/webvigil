@@ -19,6 +19,10 @@ WebVigil is built with spec-driven development. Each feature is designed as a sp
 - **Traceability:** requirements are `RF-NN` (functional) and `RNF-NN` (non-functional);
   each task and design decision cites the requirement(s) it satisfies.
 - **Language:** specs are in English (project rule).
+- **A spec records its time.** It describes the plan when it was written: "deferred", "later"
+  or "a future spec" in a finished spec is not a commitment, and a spec number it names may have
+  gone to other work. What was delivered is in the roadmap below; what WebVigil does not do
+  today is in ["Scope and limitations"](../README.md#scope-and-limitations) of the README.
 
 ## Testing a spec
 

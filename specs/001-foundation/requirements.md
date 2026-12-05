@@ -55,6 +55,9 @@ not import Typer, FastAPI, SQLModel, or any UI/persistence concern.
 
 ## Non-goals
 
+The spec numbers below are the plan when 001 was written; the order in which the specs were
+delivered is the roadmap in [`specs/README.md`](../README.md).
+
 - Web API, FastAPI, persistence, authentication, async scan execution as a service — **spec 002**.
 - Next.js Web UI — **spec 002**.
 - Active injection checks (XSS, SQLi, SSRF, path traversal, open redirect) — **spec 005**.

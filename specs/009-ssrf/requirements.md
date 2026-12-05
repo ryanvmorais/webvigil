@@ -126,8 +126,8 @@ the one that would need a public host with DNS/HTTP ports and a domain.
 - **Blind / out-of-band SSRF.** No OAST collaborator server, no DNS-callback catcher, no
   use of a third-party interaction server (interactsh & co.). A parameter that triggers a
   server-side request with **no** in-band signal (no reflected body, no error, no timing
-  delta) is **not** detected. This is the deliberate scope line; blind SSRF is a future
-  opt-in spec (`011-ssrf-oast` or similar), parallel to how spec 010 followed spec 004.
+  delta) is **not** detected. This is the deliberate scope line; blind SSRF needs an
+  out-of-band collaborator, which WebVigil does not run ([`docs/notes/why-not-oast.md`](../../docs/notes/why-not-oast.md)).
 - **Exploitation.** A confirmed SSRF is proved with one read (e.g. the metadata root, or
   `/etc/passwd`); WebVigil does not walk the full metadata tree, extract IAM credentials,
   enumerate internal services, or pivot.
@@ -387,8 +387,8 @@ defensible tool that builds authority in the topic"):
 5. **No opt-in flag.** SSRF payloads write nothing to the target, so `--mode active` +
    check selection is the gate — identical to reflected XSS / SQLi / traversal / redirect
    in 006. `--stored-xss` exists only because 008 *persists data*.
-6. **Blind / OAST SSRF stays deferred** to a future opt-in spec (candidate `011-ssrf-oast`),
-   analogous to spec 010 following spec 004. Recorded in `specs/README.md` at close.
+6. **Blind / OAST SSRF stays out of 009.** A separate opt-in spec was considered and dropped;
+   the reasons are in [`docs/notes/why-not-oast.md`](../../docs/notes/why-not-oast.md). Recorded in `specs/README.md` at close.
 7. **Metadata breadth:** AWS (`…/latest/meta-data/` + `…/iam/security-credentials/`), GCP
    (`metadata.google.internal/computeMetadata/v1/` + the `169.254.169.254` form), Azure IMDS
    (`…/metadata/instance?api-version=…`), AliCloud (`100.100.100.200/…`), **Kubernetes**
