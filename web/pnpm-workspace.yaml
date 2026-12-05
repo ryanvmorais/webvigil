@@ -1,3 +1,8 @@
+# pnpm workspace settings for the Web UI: which dependencies may run install scripts, the
+# version overrides and the release cooldown. Read by pnpm on every install, locally and in CI.
+
+# pnpm 12 blocks dependency install scripts until they are approved here; these are the three
+# dependencies that ship one. A new dependency with one stays blocked until it is listed.
 allowBuilds:
   esbuild: true
   msw: true
