@@ -13,6 +13,13 @@ first release and contains `v0.1` to `v0.20`, and `v0.21` (the HAR import) and `
 
 ### Changed
 
+- A failed scan opens with a notice under its title: the reason, and that a failed scan has no
+  report, so Preview report and Report are off. Before, the reason was the last row of the
+  details, in small red text. Its empty findings list now says "The scan stopped before it found
+  anything" instead of "This scan produced no findings", and the search and the filters wait for
+  a scan's first finding (#418).
+- The small buttons of the dashboard (the nav, Log out, Preview report, Report, Delete) use the
+  14 px text of the rest of the dashboard instead of 12 px (#418).
 - The README title shows the logo in white on a slate square, the colour of the WebVigil site and
   dashboard.
 - The README shows the dashboard as a short animation, from a scan's findings through a search and
