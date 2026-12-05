@@ -389,11 +389,10 @@ to reach for instead.
   [interactsh](https://github.com/projectdiscovery/interactsh). Background:
   [why WebVigil does no blind, out-of-band detection](docs/notes/why-not-oast.md).
 
-- **Some active-scan classes.** `eval()` code
-  injection, NoSQL injection, HTTP parameter pollution, remote file inclusion, DOM XSS,
-  and verb-based auth bypass are out: each depends on the host language or on an
-  authorization model, has no reliable in-band oracle, or needs a browser. The full table of what is covered and what is not, with the
-  reason for each, is in
+- **Some active-scan classes.** `eval()` code injection, NoSQL injection, HTTP parameter pollution,
+  remote file inclusion, DOM XSS, and verb-based auth bypass are out: each depends on the host
+  language or on an authorization model, has no reliable in-band oracle, or needs a browser. The
+  full table of what is covered and what is not, with the reason for each, is in
   [`docs/active-injection.md`](docs/active-injection.md#coverage-boundaries).
 
 - **Authentication.** WebVigil authenticates with a **static** cookie (`--cookie`) or
