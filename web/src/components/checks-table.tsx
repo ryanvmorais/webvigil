@@ -100,7 +100,7 @@ export function ChecksTable({
                   href={cweUrl(id)}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-block min-h-6 text-sm underline"
+                  className="inline-block min-h-6 text-sm whitespace-nowrap underline"
                 >
                   CWE-{id}
                 </a>

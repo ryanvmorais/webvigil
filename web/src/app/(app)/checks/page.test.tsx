@@ -123,6 +123,16 @@ describe("ChecksPage", () => {
     expect(within(bare).queryByRole("link")).not.toBeInTheDocument();
   });
 
+  it("keeps a CWE link on one line, so the number never drops below the hyphen", async () => {
+    server.use(
+      http.get("*/api/checks", () =>
+        HttpResponse.json([makeCheck({ id: "a", name: "Linked", cwe: [693] })]),
+      ),
+    );
+    renderWithClient(<ChecksPage />);
+    expect(await screen.findByRole("link", { name: "CWE-693" })).toHaveClass("whitespace-nowrap");
+  });
+
   it("starts the sort button's name with its visible text and reports the state", async () => {
     const user = userEvent.setup();
     server.use(http.get("*/api/checks", () => HttpResponse.json(checks)));

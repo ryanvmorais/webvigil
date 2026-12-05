@@ -48,6 +48,40 @@ test("setup → login → scan → report → password → logout", async ({ pag
   await expect(page.getByRole("heading", { name: "Findings" })).toBeVisible();
   await expect(page.getByRole("table").first()).toBeVisible();
 
+  // Every finding open, an open detail fits the visible part of the table (issue #416): a long
+  // evidence line used to widen the whole table, so the detail ran off the screen. On a phone the
+  // table itself still scrolls sideways; the detail stays inside the visible part.
+  await page.evaluate(() => {
+    for (const button of document.querySelectorAll<HTMLButtonElement>(
+      'button[aria-expanded="false"][aria-label^="Expand finding:"]',
+    )) {
+      button.click();
+    }
+  });
+  await expect(page.getByRole("button", { name: /^Expand finding:/ })).toHaveCount(0);
+  for (const [width, tableScrolls] of [
+    [1280, false],
+    [390, true],
+  ] as const) {
+    await page.setViewportSize({ width, height: 720 });
+    const layout = await page.getByRole("region", { name: "Findings" }).evaluate((region) => {
+      const right = region.getBoundingClientRect().right;
+      const details = [...region.querySelectorAll("tr[id^=finding-detail] td > div")];
+      const pres = [...region.querySelectorAll("tr[id^=finding-detail] pre")];
+      return {
+        details: details.length,
+        pastTheEdge: details.filter((el) => el.getBoundingClientRect().right > right + 1).length,
+        preScrolls: pres.filter((el) => el.scrollWidth > el.clientWidth + 1).length,
+        tableScrolls: region.scrollWidth > region.clientWidth + 1,
+      };
+    });
+    expect(layout.details).toBeGreaterThan(0);
+    expect(layout.pastTheEdge).toBe(0);
+    expect(layout.preScrolls).toBe(0);
+    expect(layout.tableScrolls).toBe(tableScrolls);
+  }
+  await page.setViewportSize({ width: 1280, height: 720 });
+
   // The dependency fingerprint pass detected the vulnerable jQuery the fixture ships (spec 004).
   await expect(page.getByRole("heading", { name: "Detected technologies" })).toBeVisible();
   await expect(page.getByRole("button", { name: /^Vulnerable · \d+ advisor/ })).toBeVisible();
