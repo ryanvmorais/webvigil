@@ -352,8 +352,9 @@ A page that is only the answer to a `POST` is never re-requested with `GET` by a
 `POST` is never retried, and configured cookies and headers are attached as for any request.
 
 What it does **not** do: guess parameters (parameter mining), build JSON for a form-less
-endpoint, run a form assembled by JavaScript, send `PUT` / `PATCH` / `DELETE`, log in (issue
-#52), or model the hidden state of a wizard across steps. A form that depends on a token bound
+endpoint, run a form assembled by JavaScript, send `PUT` / `PATCH` / `DELETE`, log in (the
+[automated login](#automated-login----login-url-opt-in) does that, before the crawl), or model the
+hidden state of a wizard across steps. A form that depends on a token bound
 to a session the scan does not hold answers an error page; that page is kept and read.
 
 ## CSRF detection — `csrf.form.no-token`
@@ -482,7 +483,7 @@ confirmation:
 - a server that validates `Origin` only when it is present, and everything a real browser adds
   (`SameSite` cookie rules, `Sec-Fetch-*`).
 
-## What is deferred
+## What is not covered
 
 - **JSON / token logins** (`POST /api/login` returning a bearer token), CAPTCHA, MFA and
   delegated (SSO) logins — the automated login handles form logins only.

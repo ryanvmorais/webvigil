@@ -34,7 +34,7 @@ _DB_PATH = _DATA_DIR / "retirejs.json"
 _PROVENANCE_PATH = _DATA_DIR / "PROVENANCE.json"
 
 # Extractor kinds WebVigil applies. ``func`` needs a live browser; ``filecontentreplace``
-# is a minification-normalisation optimisation we do not implement yet.
+# is a minification-normalisation optimisation WebVigil does not implement.
 _KEPT_EXTRACTORS = ("filename", "filecontent", "uri")
 # ``identifiers`` keys that carry a reference rather than a vulnerability id.
 _INFO_KEYS = ("bug", "issue", "PR", "release", "blog", "gist")

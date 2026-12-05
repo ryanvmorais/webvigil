@@ -136,7 +136,7 @@ only names that start with `file`, and the payload `file:///etc/passwd` returns 
 server's file. The command-injection finding at *high* appeared in one scan and not in the other, with
 the same target and options; it is a marginal detection there, not a stable one.
 
-**False positives.** None that I could identify in the findings that name a DVWA weakness; the
+**False positives.** None identified in the findings that name a DVWA weakness; the
 disclosure findings are true of the files DVWA serves. The `csrf.form.no-token` forms were not each reviewed.
 The scan warned on each DVWA run that the login "could not be confirmed (no marker, no `check_url`, and
 the page gave no clear answer)" while the session was in fact working: DVWA has no logged-in marker the
@@ -268,7 +268,7 @@ information-disclosure probe stopped at its 150-request cap (166 candidate paths
 says in its warnings. With `--confirm-csrf` the seven candidate forms came back inconclusive:
 none was confirmed.
 
-**False positives.** None that I could identify. The injection, upload and session findings each
+**False positives.** None identified. The injection, upload and session findings each
 match a documented weakness of DVWA at this level (`session.fixation` is a low-confidence candidate
 with `verified: no`), and the disclosure findings were reproduced by hand (the `Dockerfile` is
 served; the PHP deprecation notices are on `/instructions.php`). The six `csrf.form.no-token` forms

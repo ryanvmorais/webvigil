@@ -391,8 +391,8 @@ to reach for instead.
 
 - **Some active-scan classes.** `eval()` code
   injection, NoSQL injection, HTTP parameter pollution, remote file inclusion, DOM XSS,
-  and verb-based auth bypass are out — each is either deferred, has no reliable in-band
-  oracle, or needs a browser. The full table of what is covered and what is not, with the
+  and verb-based auth bypass are out: each depends on the host language or on an
+  authorization model, has no reliable in-band oracle, or needs a browser. The full table of what is covered and what is not, with the
   reason for each, is in
   [`docs/active-injection.md`](docs/active-injection.md#coverage-boundaries).
 
