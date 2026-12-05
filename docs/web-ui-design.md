@@ -127,8 +127,9 @@ from the tokens above.
   `className` overrides a variant's classes predictably.
 - **They are vendored**, not a dependency: the source is copied into the repo and owned
   here. New ones are added with `pnpm dlx shadcn@latest add <name>` from `web/`.
-- **Five local edits survive an update only if re-applied.** Running `shadcn add <name>
-  --overwrite` would undo them; `web/src/components/ui/accessibility.test.tsx` fails if it does.
+- **Six local edits survive an update only if re-applied.** Running `shadcn add <name>
+  --overwrite` would undo them; `web/src/components/ui/accessibility.test.tsx` and
+  `web/src/components/ui/button.test.tsx` fail if it does.
   1. **Highlight ring** (`dropdown-menu`, `select`): the highlighted item gets
      `ring-2 ring-ring ring-inset`. The shadcn default is a `bg-accent` fill alone, which is
      1.10:1 against the menu in the light theme and 1.37:1 in the dark one; a keyboard user
@@ -149,6 +150,9 @@ from the tokens above.
      and `secondary`): `border border-transparent`, invisible in every theme, is the edge
      Windows high contrast draws once it drops the fill; without it the button reads as plain
      text in that mode.
+  6. **14 px small buttons** (`button`, size `sm`): the size keeps its 32 px height but drops
+     shadcn's `text-xs`, so the nav, Log out and the scan actions read at the 14 px of the rest
+     of the dashboard instead of 12 px.
 
 ## Windows high contrast
 

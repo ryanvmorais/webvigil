@@ -7,6 +7,7 @@
 "use client";
 
 import { useQueryClient } from "@tanstack/react-query";
+import { AlertTriangle } from "lucide-react";
 import { useParams, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef } from "react";
 import { toast } from "sonner";
@@ -40,9 +41,13 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
   );
 }
 
-/** A scan still running has not finished looking, so an empty list must not read as "clean". */
-function emptyFindingsTitle(filtered: boolean, isTerminal: boolean): string {
+/**
+ * A scan that is still running, or that failed, has not finished looking, so an empty list must
+ * not read as "clean".
+ */
+function emptyFindingsTitle(filtered: boolean, isTerminal: boolean, failed: boolean): string {
   if (filtered) return "No findings match this filter";
+  if (failed) return "The scan stopped before it found anything";
   return isTerminal
     ? "This scan produced no findings"
     : "Findings will appear here as the scan runs";
@@ -81,6 +86,8 @@ function ScanDetail({ id }: { id: number }) {
   const findings = useFindings(id, filters);
   const items = findings.data?.pages.flatMap((page) => page.items) ?? [];
   const total = findings.data?.pages.at(-1)?.total ?? 0;
+  // Nothing to search or narrow: the search and the filters wait for a first finding.
+  const nothingToFilter = findings.isSuccess && total === 0 && !filtered;
 
   const cancel = useCancelScan(id);
   const remove = useDeleteScan(id);
@@ -152,6 +159,21 @@ function ScanDetail({ id }: { id: number }) {
         </div>
       </div>
 
+      {s.status === "failed" ? (
+        <div
+          role="alert"
+          className="border-destructive/50 bg-muted flex gap-3 rounded-md border p-3 text-sm"
+        >
+          <AlertTriangle className="text-destructive mt-0.5 size-4 shrink-0" aria-hidden />
+          <div className="space-y-1">
+            <p className="font-semibold">This scan failed</p>
+            {s.error ? <p>{display(s.error, { multiLine: true })}</p> : null}
+            {/* Body colour: muted text on the muted box is about 4.3:1, under WCAG's 4.5:1. */}
+            <p>A failed scan has no report, so Preview report and Report are off.</p>
+          </div>
+        </div>
+      ) : null}
+
       <SeveritySummary counts={s.counts} inProgress={!isTerminal} />
 
       <dl className="grid gap-4 rounded-md border p-4 sm:grid-cols-3">
@@ -163,28 +185,20 @@ function ScanDetail({ id }: { id: number }) {
         <Row label="Finished" value={absoluteTime(s.finished_at)} />
         {s.authorized_by ? <Row label="Authorized by" value={display(s.authorized_by)} /> : null}
         <Row label="Options" value={display(optionsText(s.options))} />
-        {s.status === "failed" && s.error ? (
-          <Row
-            label="Error"
-            value={
-              <span className="text-destructive">{display(s.error, { multiLine: true })}</span>
-            }
-          />
-        ) : null}
       </dl>
 
       <TechnologiesTable items={s.technologies ?? []} />
 
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">Findings</h2>
-        <FindingsFilters scanId={id} />
+        {nothingToFilter ? null : <FindingsFilters scanId={id} />}
 
         {findings.isLoading ? <FullPageSpinner /> : null}
         {findings.isError ? (
           <LoadFailed message="Could not load findings." onRetry={() => findings.refetch()} />
         ) : null}
         {findings.isSuccess && items.length === 0 ? (
-          <Empty title={emptyFindingsTitle(filtered, isTerminal)} />
+          <Empty title={emptyFindingsTitle(filtered, isTerminal, s.status === "failed")} />
         ) : null}
         {items.length > 0 ? (
           <>

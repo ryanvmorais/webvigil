@@ -1,4 +1,4 @@
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { toast } from "sonner";
@@ -206,9 +206,13 @@ describe("ScanDetailPage", () => {
       http.get("*/api/scans/7/findings", () => {
         findingsCalls();
         return HttpResponse.json({
-          items: status === "running" ? [] : [makeFinding({ title: "Found at the end" })],
+          // one finding while running, so the filters (and their check counts) are on screen
+          items: [
+            makeFinding({ fingerprint: "early", title: "Found early" }),
+            ...(status === "running" ? [] : [makeFinding({ title: "Found at the end" })]),
+          ],
           next_cursor: null,
-          total: status === "running" ? 0 : 1,
+          total: status === "running" ? 1 : 2,
         });
       }),
       http.get("*/api/scans/7/findings/checks", () => {
@@ -217,7 +221,7 @@ describe("ScanDetailPage", () => {
       }),
     );
     const { client } = renderWithClient(<ScanDetailPage />);
-    await screen.findByText("Findings will appear here as the scan runs");
+    await screen.findByText("Found early");
     expect(findingsCalls).toHaveBeenCalledTimes(1);
     expect(checksCalls).toHaveBeenCalledTimes(1);
 
@@ -275,24 +279,67 @@ describe("ScanDetailPage", () => {
     expect(screen.queryByText("Could not load findings.")).not.toBeInTheDocument();
   });
 
-  it("shows the error of a failed scan, and only of a failed one", async () => {
+  it("opens a failed scan with a notice: the reason, and why there is no report", async () => {
     mockScan(makeScanOut({ id: 7, status: "failed", error: "target unreachable" }));
     const { unmount } = renderWithClient(<ScanDetailPage />);
-    await screen.findByText("target unreachable");
-    expect(screen.getByText("Error")).toBeInTheDocument();
+    const notice = await screen.findByRole("alert");
+    expect(within(notice).getByText("This scan failed")).toBeInTheDocument();
+    expect(within(notice).getByText("target unreachable")).toBeInTheDocument();
+    expect(
+      within(notice).getByText(
+        "A failed scan has no report, so Preview report and Report are off.",
+      ),
+    ).toBeInTheDocument();
+    // the notice comes before the details, and the reason is no longer a row of them
+    const details = document.querySelector("dl") as HTMLElement;
+    expect(notice.compareDocumentPosition(details) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(details).queryByText("target unreachable")).not.toBeInTheDocument();
+    expect(screen.queryByText("Error")).not.toBeInTheDocument();
+    // muted text on the notice's muted box would be about 4.3:1, under the 4.5:1 floor
+    expect(notice.querySelector(".text-muted-foreground")).toBeNull();
     unmount();
 
     mockScan(makeScanOut({ id: 7, status: "completed", error: "stale message" }));
     const second = renderWithClient(<ScanDetailPage />);
     await screen.findByText("Completed");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(screen.queryByText("stale message")).not.toBeInTheDocument();
     second.unmount();
 
-    // a failed scan with no message gets no empty Error row
+    // a failed scan with no message still says it failed, with no empty line for the reason
     mockScan(makeScanOut({ id: 7, status: "failed", error: null }));
     renderWithClient(<ScanDetailPage />);
-    await screen.findByText("Failed");
-    expect(screen.queryByText("Error")).not.toBeInTheDocument();
+    const bare = await screen.findByRole("alert");
+    expect(within(bare).getAllByRole("paragraph")).toHaveLength(2);
+  });
+
+  it("does not let a failed scan's empty list read as a clean result", async () => {
+    mockScan(makeScanOut({ id: 7, status: "failed", error: "target unreachable" }), []);
+    renderWithClient(<ScanDetailPage />);
+    await screen.findByText("The scan stopped before it found anything");
+    expect(screen.queryByText("This scan produced no findings")).not.toBeInTheDocument();
+  });
+
+  it("shows the search and filters only when there is something to filter", async () => {
+    mockScan(makeScanOut({ id: 7, status: "completed" }), []);
+    const { unmount } = renderWithClient(<ScanDetailPage />);
+    await screen.findByText("This scan produced no findings");
+    expect(screen.queryByRole("searchbox", { name: "Search findings" })).not.toBeInTheDocument();
+    unmount();
+
+    mockScan(makeScanOut({ id: 7, status: "completed" }), [makeFinding({ title: "One" })]);
+    const second = renderWithClient(<ScanDetailPage />);
+    await screen.findByText("One");
+    expect(screen.getByRole("searchbox", { name: "Search findings" })).toBeInTheDocument();
+    second.unmount();
+
+    // a filter that matched nothing keeps the controls, so it can be cleared
+    searchParams.value = new URLSearchParams("q=zzz");
+    mockScan(makeScanOut({ id: 7, status: "completed" }), []);
+    renderWithClient(<ScanDetailPage />);
+    await screen.findByText("No findings match this filter");
+    expect(screen.getByRole("searchbox", { name: "Search findings" })).toBeInTheDocument();
+    searchParams.value = new URLSearchParams();
   });
 
   it("makes the hidden characters of a failed scan's error visible", async () => {
@@ -430,7 +477,8 @@ describe("ScanDetailPage", () => {
     },
   );
 
-  it.each(["completed", "failed", "cancelled", "interrupted"])(
+  // a failed scan says it stopped instead (the test above)
+  it.each(["completed", "cancelled", "interrupted"])(
     "still says a %s scan with nothing found produced no findings",
     async (status) => {
       mockScan(makeScanOut({ id: 7, status, counts: {} }), []);
