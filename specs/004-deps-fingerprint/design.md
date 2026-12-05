@@ -213,7 +213,7 @@ class RetireJsProvider:
   absent → `Severity.MEDIUM` with `severity_from_upstream = False`.
 - **No network.** `RetireJsProvider` reads only the compiled rules. An online provider
   (OSV) is a future spec — it implements the same `match` signature and nothing in
-  `fingerprint.py` / `check.py` changes ([[osv-provider-deferred]]).
+  `fingerprint.py` / `check.py` changes (spec 010 added it).
 - **Version parsing:** `packaging` ships with `setuptools`/`pip` context but is not a
   guaranteed runtime dep — **decision deferred to implementation**: either add `packaging`
   to the base deps (tiny, ubiquitous) or vendor a ~30-line PEP 440-ish comparator. Leaning
@@ -613,7 +613,7 @@ makes that visible.
 touching detection or the checks.
 **Alternatives:** query OSV.dev / GitHub Advisories at scan time.
 **Why:** Resolved decision 1 — keep the engine fully offline and CI non-flaky. The seam
-keeps the online option cheap to add later ([[osv-provider-deferred]]).
+keeps the online option cheap to add later (spec 010 added it).
 **Trade-off:** the DB goes stale between refreshes; RF-22's warning and the provenance
 header make the age visible, and `update-retirejs-db.py` is a one-command refresh.
 
