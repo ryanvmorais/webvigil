@@ -1,14 +1,15 @@
 /*
  * globals.css — the web UI's only global stylesheet.
  *
- * Five concerns, in order:
+ * Six concerns, in order:
  *   1. Tailwind v4 entry + the animation utility library.
  *   2. Design tokens: the shadcn/ui "slate" palette plus a severity scale and a success colour,
  *      as bare HSL channel triples on :root (light) with a dark override.
  *   3. Theme mapping (@theme inline) + the accordion keyframes that the deleted
  *      tailwind.config.ts used to carry.
  *   4. A thin base-layer reset.
- *   5. Reduced motion: the dialogs and menus stop animating when the OS asks.
+ *   5. Forced colours: focus and the current page stay visible in Windows high contrast.
+ *   6. Reduced motion: the dialogs and menus stop animating when the OS asks.
  * Everything else is utilities in the markup; add a rule here only for what
  * utilities cannot express.
  */
@@ -83,8 +84,11 @@
     --muted-foreground: 215 20.2% 65.1%;
     --accent: 217.2 32.6% 17.5%;
     --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    /* Destructive is error *text* too (`text-destructive`: form messages, a failed scan's
+       reason), so it takes the critical red, 4.5:1 on the page; the Delete button's label on
+       it turns dark to keep its own 4.5:1. */
+    --destructive: 0 72% 60%;
+    --destructive-foreground: 222.2 84% 4.9%;
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
     --ring: 212.7 26.8% 83.9%;
@@ -190,7 +194,36 @@
 }
 
 /*
- * 5. Reduced motion (WCAG 2.3.3).
+ * 5. Forced colours (Windows high contrast; WCAG 2.4.7 and 1.4.11).
+ *
+ * In that mode the browser repaints every colour with a system colour and drops box-shadow.
+ * The focus ring of every control is a `ring` (a box-shadow) next to `outline-none`, the
+ * highlighted menu item is a fill plus a ring, and the current page in the nav is a fill:
+ * all three vanished, so a keyboard user could not see where focus was. These rules give
+ * them an outline and the system highlight in that mode only; nothing changes elsewhere.
+ * Unlayered, so they win over the `outline-none` utility of any component, present or new.
+ */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  /* Inset: a menu clips anything drawn outside its items. */
+  [data-highlighted] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  [aria-current="page"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+/*
+ * 6. Reduced motion (WCAG 2.3.3).
  *
  * The dialog, dropdown and select primitives animate in and out through tw-animate-css. For a
  * visitor who asked the OS for less motion they become instant: the duration is cut, not the

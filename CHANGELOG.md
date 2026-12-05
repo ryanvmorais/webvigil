@@ -21,6 +21,13 @@ first release and contains `v0.1` to `v0.20`, and `v0.21` (the HAR import) and `
 
 ### Fixed
 
+- The dashboard stays usable in Windows high contrast (#415): the focused control and the highlighted
+  menu item get an outline, the current page in the nav is marked with the system highlight, and
+  the filled buttons keep their edge. Before, focus was invisible in that mode and those buttons
+  read as plain text. The mobile menu marks the current page too.
+- In the dark theme, error messages (a failed scan's reason, sign-in and form errors) are
+  readable (#415): the error red was 2.0:1 on the page and is now 5.2:1. The Delete button keeps its
+  contrast with a dark label.
 - The default `User-Agent` names the running version (#413), `WebVigil/<version>
   (+https://github.com/ryanvmorais/webvigil)`, instead of `WebVigil/0.1`, which it sent since the
   first release. The product token is still `WebVigil`, so `robots.txt` groups for it match as

@@ -4,11 +4,12 @@
  * Reads the stylesheet as text and computes the ratios itself: jsdom has no layout or
  * cascade, so axe cannot measure colour contrast in the component tests, and Lighthouse
  * only runs against a live server. Nothing is mocked. The tokens that colour *text*
- * (severity levels, success, muted foreground) are checked in both themes on the page
- * background and on the `bg-muted/50` surface a table row takes on hover.
+ * (severity levels, success, muted foreground, destructive) are checked in both themes on
+ * the page background and on the `bg-muted/50` surface a table row takes on hover.
  *
- * The same text-reading approach pins the reduced-motion block: the stylesheet is the only
- * place that rule can live, and jsdom would not apply a media query anyway.
+ * The same text-reading approach pins the forced-colours and reduced-motion blocks: the
+ * stylesheet is the only place those rules can live, and jsdom would not apply a media query
+ * anyway.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -27,6 +28,8 @@ const TEXT_TOKENS = [
   "severity-critical",
   "success",
   "muted-foreground",
+  // Error text: form messages, a failed scan's reason, sign-in errors (`text-destructive`).
+  "destructive",
 ] as const;
 
 const css = readFileSync(resolve(__dirname, "globals.css"), "utf8");
@@ -94,6 +97,37 @@ describe.each([
 
   it.each(TEXT_TOKENS)("%s reaches 4.5:1 on the muted hover surface", (name) => {
     expect(contrast(toRgb(tokens[name]), hover)).toBeGreaterThanOrEqual(MIN_TEXT_CONTRAST);
+  });
+
+  it("destructive-foreground reaches 4.5:1 on the destructive button", () => {
+    const label = toRgb(tokens["destructive-foreground"]);
+    expect(contrast(label, toRgb(tokens.destructive))).toBeGreaterThanOrEqual(MIN_TEXT_CONTRAST);
+  });
+});
+
+describe("forced colours (Windows high contrast)", () => {
+  const block = css.match(/@media \(forced-colors: active\)\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
+
+  /** The declarations of one rule inside the block, or "" when the rule is missing. */
+  function rule(selector: string): string {
+    const escaped = selector.replace(/[[\]"().*+?^$|\\]/g, "\\$&");
+    return block.match(new RegExp(`(?:^|\\n)\\s*${escaped}\\s*\\{([^}]*)\\}`))?.[1] ?? "";
+  }
+
+  it("outlines the focused control, since the mode drops the box-shadow ring", () => {
+    expect(rule(":focus-visible")).toMatch(/outline:\s*2px solid Highlight;/);
+  });
+
+  it("outlines the highlighted menu or list item, inside the item", () => {
+    expect(rule("[data-highlighted]")).toMatch(/outline:\s*2px solid Highlight;/);
+    expect(rule("[data-highlighted]")).toMatch(/outline-offset:\s*-2px;/);
+  });
+
+  it("paints the current page with the system highlight instead of a fill", () => {
+    const current = rule('[aria-current="page"]');
+    expect(current).toMatch(/forced-color-adjust:\s*none;/);
+    expect(current).toMatch(/background:\s*Highlight;/);
+    expect(current).toMatch(/color:\s*HighlightText;/);
   });
 });
 
