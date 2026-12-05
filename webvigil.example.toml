@@ -28,7 +28,7 @@ max_duration_s = 14400    # the most a whole scan may take (4 hours); past it no
 
 [http]
 concurrency = 8           # max simultaneous requests
-delay_ms = 0             # delay between requests to the same host
+delay_ms = 0              # delay between requests to the same host
 timeout_s = 15
 # The default User-Agent names the running version; set user_agent only to send your own.
 # user_agent = "WebVigil/<version> (+https://github.com/ryanvmorais/webvigil)"
@@ -76,10 +76,10 @@ headers = []
 # disabled = ["http.headers.permissions-policy"]   # ids: `webvigil list-checks`
 
 [disclosure]
-probe = false            # opt-in: GET a curated list of well-known sensitive paths
-                         # (.git, .env, backups, debug endpoints, exposed manifests).
-                         # Safe (GET only, in scope, good-neighbor policy applies) but
-                         # noisier than the default passive scan. Unrelated to Active Mode.
+probe = false             # opt-in: GET a curated list of well-known sensitive paths
+                          # (.git, .env, backups, debug endpoints, exposed manifests).
+                          # Safe (GET only, in scope, good-neighbor policy applies) but
+                          # noisier than the default passive scan. Unrelated to Active Mode.
 
 [injection]
 # Active-injection tuning (spec 006). Only consulted on an Active scan

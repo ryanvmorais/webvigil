@@ -276,6 +276,8 @@ class ScanRunner:
                 empty.
         """
         with Session(self._engine) as session:
+            # The ignore on order_by: SQLModel types these fields as their values (a datetime,
+            # an int), not as columns.
             scan = session.exec(
                 select(Scan)
                 .where(Scan.status == ScanStatus.QUEUED)
