@@ -17,9 +17,13 @@ from pathlib import Path
 
 import pytest
 
+from webvigil import __version__
 from webvigil.core import ConfigError, ScanConfig
 from webvigil.core.findings import ScanMode
 from webvigil.core.secrets import Secret, SecretKind
+
+# The example configuration at the repository root, which the model mirrors.
+_EXAMPLE = Path(__file__).resolve().parents[2] / "webvigil.example.toml"
 
 
 def _write(tmp_path: Path, toml: str) -> Path:
@@ -49,6 +53,21 @@ def test_defaults_match_the_example_file_shape() -> None:
     assert config.http.concurrency == 8
     assert config.report.fail_on == "none"
     assert config.active is None
+
+
+def test_the_default_user_agent_names_the_running_version() -> None:
+    """The ``User-Agent`` follows the package version and keeps the ``WebVigil`` token (#413)."""
+    assert ScanConfig().http.user_agent == (
+        f"WebVigil/{__version__} (+https://github.com/ryanvmorais/webvigil)"
+    )
+
+
+def test_the_example_file_loads_and_leaves_the_user_agent_to_the_default() -> None:
+    """A config copied from the example sends the running version, not a pinned one (#413)."""
+    config = ScanConfig.load(_EXAMPLE)
+
+    assert config.http.concurrency == 8
+    assert config.http.user_agent == ScanConfig().http.user_agent
 
 
 def test_load_reads_toml(tmp_path: Path) -> None:

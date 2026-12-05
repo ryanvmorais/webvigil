@@ -19,6 +19,14 @@ first release and contains `v0.1` to `v0.20`, and `v0.21` (the HAR import) and `
   a minimum severity to a finding opened on its evidence, with a still image for readers who
   prefer reduced motion.
 
+### Fixed
+
+- The default `User-Agent` names the running version (#413), `WebVigil/<version>
+  (+https://github.com/ryanvmorais/webvigil)`, instead of `WebVigil/0.1`, which it sent since the
+  first release. The product token is still `WebVigil`, so `robots.txt` groups for it match as
+  before. `webvigil.example.toml` leaves the key commented out, so a configuration copied from it
+  no longer pins a version; one that sets `user_agent` keeps sending its own value.
+
 ## [1.9.1] - 2026-11-29
 
 A patch release that refreshes the locked dependencies and moves the dashboard image to Node.js

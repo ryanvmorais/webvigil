@@ -22,6 +22,7 @@ from pydantic import (
     model_validator,
 )
 
+from webvigil import __version__
 from webvigil.core.errors import ConfigError
 from webvigil.core.findings import ScanMode
 from webvigil.core.secrets import Secret, SecretKind
@@ -32,6 +33,10 @@ from webvigil.core.urls import display_path, has_userinfo
 # in the report section, kept in one place so the wording never drifts.
 type _FailOn = Literal["none", "info", "low", "medium", "high", "critical"]
 type _Format = Literal["json", "sarif", "html", "md"]
+
+# Names the running release, so a target's logs show which version scanned. The product token
+# stays "WebVigil": robots.txt groups match on it, not on the version.
+DEFAULT_USER_AGENT = f"WebVigil/{__version__} (+https://github.com/ryanvmorais/webvigil)"
 
 
 class _Section(BaseModel):
@@ -125,7 +130,8 @@ class HttpSection(_Section):
         delay_ms (int): Delay inserted between requests, in milliseconds.
             Defaults to 0.
         timeout_s (float): Per-request timeout, in seconds. Defaults to 15.0.
-        user_agent (str): ``User-Agent`` header sent on every request.
+        user_agent (str): ``User-Agent`` header sent on every request. Defaults to
+            ``WebVigil/<version> (+<project URL>)``, with the running version.
         verify_tls (bool): Verify the target's TLS certificate. Defaults to
             ``True``.
         max_body_bytes (int): The most of one response body that is read, after
@@ -142,7 +148,7 @@ class HttpSection(_Section):
     concurrency: int = 8
     delay_ms: int = 0
     timeout_s: float = 15.0
-    user_agent: str = "WebVigil/0.1 (+https://github.com/ryanvmorais/webvigil)"
+    user_agent: str = DEFAULT_USER_AGENT
     verify_tls: bool = True
     max_body_bytes: int = Field(default=10 * 1024 * 1024, gt=0)
     total_timeout_s: float = Field(default=60.0, gt=0)
