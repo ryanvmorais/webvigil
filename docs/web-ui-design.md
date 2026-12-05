@@ -38,7 +38,8 @@ The semantic set is the shadcn "slate" palette:
 | `--primary` | `222.2 47.4% 11.2%` | `210 40% 98%` | Primary button, default badge |
 | `--secondary`, `--muted`, `--accent` | `210 40% 96.1%` | `217.2 32.6% 17.5%` | Subtle surfaces |
 | `--muted-foreground` | `215.4 16.3% 46.9%` | `215 20.2% 65.1%` | Secondary text |
-| `--destructive` | `0 72.2% 50.6%` | `0 62.8% 30.6%` | Destructive actions |
+| `--destructive` | `0 72.2% 50.6%` | `0 72% 60%` | Destructive actions and error text |
+| `--destructive-foreground` | `210 40% 98%` | `222.2 84% 4.9%` | Label on a destructive button |
 | `--success` | `163 100% 24%` | `160 84% 45%` | Positive state text ("Completed", "Password changed") |
 | `--border`, `--input` | `214.3 31.8% 91.4%` | `217.2 32.6% 17.5%` | Borders and field outlines |
 | `--ring` | `222.2 84% 4.9%` | `212.7 26.8% 83.9%` | Focus ring |
@@ -126,7 +127,7 @@ from the tokens above.
   `className` overrides a variant's classes predictably.
 - **They are vendored**, not a dependency: the source is copied into the repo and owned
   here. New ones are added with `pnpm dlx shadcn@latest add <name>` from `web/`.
-- **Four local edits survive an update only if re-applied.** Running `shadcn add <name>
+- **Five local edits survive an update only if re-applied.** Running `shadcn add <name>
   --overwrite` would undo them; `web/src/components/ui/accessibility.test.tsx` fails if it does.
   1. **Highlight ring** (`dropdown-menu`, `select`): the highlighted item gets
      `ring-2 ring-ring ring-inset`. The shadcn default is a `bg-accent` fill alone, which is
@@ -144,6 +145,22 @@ from the tokens above.
      scroll container with no focusable child cannot be scrolled from the keyboard, and two
      nested scrollers trap the wheel. Pass `label` to every table that can be wider than the
      screen.
+  5. **Transparent border on filled buttons** (`button`, variants `default`, `destructive`
+     and `secondary`): `border border-transparent`, invisible in every theme, is the edge
+     Windows high contrast draws once it drops the fill; without it the button reads as plain
+     text in that mode.
+
+## Windows high contrast
+
+In forced-colours mode the browser repaints every colour with a system colour and drops
+`box-shadow`. Three things in the UI were made of those alone: the focus ring of every control
+(a `ring` next to `outline-none`), the highlighted item of a menu or select (a fill plus a
+ring) and the current page in the nav (a fill). The `@media (forced-colors: active)` block in
+`globals.css` gives them an outline in `Highlight`, and paints `aria-current="page"` with
+`Highlight` / `HighlightText`. It is unlayered, so it wins over `outline-none` in any
+component, including new ones; a control that shows focus only by `ring` needs nothing more.
+`globals.test.ts` pins the block, and the transparent border above keeps the filled buttons'
+edge.
 
 ## Where a new colour has to be declared
 

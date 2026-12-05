@@ -1,4 +1,5 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import { AppShell } from "@/components/app-shell";
@@ -52,5 +53,19 @@ describe("AppShell", () => {
     pathname.value = "/checks";
     renderShell();
     expect(screen.getByRole("link", { current: "page" })).toHaveTextContent("Checks");
+  });
+
+  it("marks the active route in the mobile menu too, and only that one", async () => {
+    pathname.value = "/settings";
+    const user = userEvent.setup();
+    renderShell();
+    await user.click(screen.getByRole("button", { name: "Open menu" }));
+
+    const menu = screen.getByRole("menu");
+    const current = within(menu).getAllByRole("menuitem", { current: "page" });
+    expect(current.map((item) => item.textContent)).toEqual(["Settings"]);
+    expect(within(menu).getByRole("menuitem", { name: "Scans" })).not.toHaveAttribute(
+      "aria-current",
+    );
   });
 });

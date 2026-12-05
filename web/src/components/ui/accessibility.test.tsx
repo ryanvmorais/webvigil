@@ -88,6 +88,19 @@ describe("focus ring of the controls", () => {
   });
 });
 
+describe("filled buttons", () => {
+  it.each(["default", "destructive", "secondary"] as const)(
+    "the %s variant keeps an edge in Windows high contrast (a transparent border)",
+    (variant) => {
+      render(<Button variant={variant}>Go</Button>);
+      expect(screen.getByRole("button", { name: "Go" })).toHaveClass(
+        "border",
+        "border-transparent",
+      );
+    },
+  );
+});
+
 describe("dialog close button", () => {
   it("has a 44 px target (16 px icon + 14 px padding each side) without moving the icon", () => {
     render(
