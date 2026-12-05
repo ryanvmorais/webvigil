@@ -1,7 +1,15 @@
+/**
+ * No serious or critical axe violation on each dashboard page, rendered with data from MSW.
+ * `next/navigation` is a hoisted stand-in, and the Radix-based `FieldSelect` is swapped for a
+ * native `<select>`, which jsdom can drive with one change event. Colour contrast is out of reach
+ * here (jsdom has no layout): `globals.test.ts` and Lighthouse cover it.
+ */
 import { screen, waitFor } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
+import type { ComponentProps } from "react";
 import { describe, expect, it, vi } from "vitest";
 
+import type { FieldSelect } from "@/components/field-select";
 import {
   makeCheck,
   makeFinding,
@@ -24,7 +32,13 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => searchParams.value,
 }));
 vi.mock("@/components/field-select", () => ({
-  FieldSelect: ({ label, value, onValueChange, options, id }: any) => (
+  FieldSelect: ({
+    label,
+    value,
+    onValueChange,
+    options,
+    id,
+  }: ComponentProps<typeof FieldSelect>) => (
     <select
       aria-label={label}
       id={id}

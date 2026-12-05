@@ -1,15 +1,22 @@
+/**
+ * The checks catalogue page: filtering, sorting, the CWE and reference links, the scroll region and
+ * the retry state. The API answers through MSW (`@/test/msw/server`), and the Radix-based
+ * `FieldSelect` is swapped for a native `<select>`, which jsdom can drive with one change event.
+ */
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
+import type { ComponentProps } from "react";
 import { describe, expect, it, vi } from "vitest";
 
 import ChecksPage from "@/app/(app)/checks/page";
+import type { FieldSelect } from "@/components/field-select";
 import { makeCheck } from "@/test/fixtures";
 import { server } from "@/test/msw/server";
 import { renderWithClient } from "@/test/render";
 
 vi.mock("@/components/field-select", () => ({
-  FieldSelect: ({ label, value, onValueChange, options }: any) => (
+  FieldSelect: ({ label, value, onValueChange, options }: ComponentProps<typeof FieldSelect>) => (
     <select aria-label={label} value={value} onChange={(e) => onValueChange(e.target.value)}>
       {options.map((o: { value: string; label: string }) => (
         <option key={o.value} value={o.value}>

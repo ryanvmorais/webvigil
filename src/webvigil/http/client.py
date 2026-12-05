@@ -492,6 +492,8 @@ class HttpClient:
                 "user-agent": self._config.http.user_agent,
                 "accept-encoding": ACCEPT_ENCODING,
             },
+            # The test seam also admits a sync transport (tests pass a MockTransport, which is
+            # both); the AsyncClient stub takes only the async base.
             transport=self._transport,  # type: ignore[arg-type]
             event_hooks={"response": [_hide_location]},
             # The scanner sends the cookies of ``[auth]`` and of the login session, each under

@@ -14,6 +14,10 @@ import re
 from webvigil.crawler.forms import FormField
 from webvigil.crawler.safety import is_candidate
 
+# Anti-CSRF field names of the common frameworks (Laravel ``_token``, Rails
+# ``authenticity_token``, ASP.NET ``__RequestVerificationToken``, Django
+# ``csrfmiddlewaretoken``, WordPress ``_wpnonce``), matched anywhere in the field name and
+# case-insensitively, so a prefixed or renamed variant still counts.
 _TOKEN_NAME_RE = re.compile(
     r"csrf|xsrf|_token|authenticity_token|__requestverificationtoken|csrfmiddlewaretoken|"
     r"nonce|anti[\s_-]?forgery|request[\s_-]?token",
@@ -23,6 +27,8 @@ _TOKEN_NAME_RE = re.compile(
 
 def is_token_field(field: FormField) -> bool:
     """
+    Tell whether ``field`` is named like an anti-CSRF token.
+
     Args:
         field (FormField): A form control.
 

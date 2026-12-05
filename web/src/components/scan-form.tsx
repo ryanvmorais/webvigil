@@ -74,7 +74,7 @@ export function ScanForm() {
   // eslint-disable-next-line react-hooks/incompatible-library
   const mode = form.watch("mode");
 
-  // `values` is the resolver's output: already validated, coerced and defaulted.
+  // `parsed` is the resolver's output: already validated, coerced and defaulted.
   function onSubmit(parsed: ScanFormOutput) {
     const body: ScanCreate = {
       target: parsed.target,

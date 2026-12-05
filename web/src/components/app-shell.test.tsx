@@ -1,3 +1,8 @@
+/**
+ * The app shell's navigation: the links, the logo, the logout control, and the active route
+ * marked with `aria-current` in both the desktop and the mobile menu. `usePathname` is a
+ * hoisted stand-in each test sets.
+ */
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";

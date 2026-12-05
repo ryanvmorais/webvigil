@@ -1,7 +1,15 @@
+/**
+ * The findings filters and how they live in the URL. `next/navigation` is a hoisted stand-in that
+ * records each `replace`; `useFindingChecks` returns a fixed list of checks with counts; the
+ * Radix-based `FieldSelect` is swapped for a native `<select>`, which jsdom can drive with one
+ * change event. Fake timers drive the search debounce.
+ */
 import { act, fireEvent, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type { ComponentProps } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import type { FieldSelect } from "@/components/field-select";
 import { FindingsFilters } from "@/components/findings-filters";
 import { renderWithClient } from "@/test/render";
 
@@ -22,7 +30,7 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => searchParams,
 }));
 vi.mock("@/components/field-select", () => ({
-  FieldSelect: ({ label, value, onValueChange, options }: any) => (
+  FieldSelect: ({ label, value, onValueChange, options }: ComponentProps<typeof FieldSelect>) => (
     <select aria-label={label} value={value} onChange={(e) => onValueChange(e.target.value)}>
       {options.map((o: { value: string; label: string }) => (
         <option key={o.value} value={o.value}>

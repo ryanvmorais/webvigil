@@ -1,3 +1,9 @@
+/**
+ * One real-browser flow through the dashboard: first-run setup, login, a scan of the fixture, the
+ * report, a password change and logout. Nothing is mocked: the built dashboard, the real API
+ * on a throwaway SQLite file, and the bundled fixture app (spec 001) as the target, on loopback
+ * (`playwright.config.ts` starts them). Any Content-Security-Policy violation fails the test.
+ */
 import { readFileSync } from "node:fs";
 
 import { expect, test } from "@playwright/test";

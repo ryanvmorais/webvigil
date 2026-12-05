@@ -18,7 +18,7 @@ import pytest
 
 from tests.support import make_page
 from webvigil.checks.injection import payloads
-from webvigil.checks.injection.models import InjectionPoint, StoredMarker
+from webvigil.checks.injection.models import InjectionPoint, StoredMarker, StoredXssReport
 from webvigil.checks.injection.stored import StoredXssScanner, _detect, _stored_order
 from webvigil.core.config import ScanConfig
 from webvigil.core.context import Page
@@ -209,7 +209,7 @@ async def _run(
     httpx_mock: object,
     *,
     config: ScanConfig | None = None,
-):
+) -> StoredXssReport:
     """
     Run one stored-XSS pass against ``router``.
 

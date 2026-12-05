@@ -1,4 +1,5 @@
-# Normalize line endings: LF in the repo, checked out as-is per OS.
+# LF in the repository and in every checkout, Windows included: a CR at the end of a line
+# breaks a shebang line in the hooks and the .sh scripts.
 * text=auto eol=lf
 
 *.png binary

@@ -15,7 +15,7 @@ comentários técnicos, specs e documentação (`docs/`, `specs/`).
 
 Exceções: keywords da linguagem; termos técnicos universais (HTTP, URL, TLS, CWE, CVE, CSP,
 CORS, SARIF, JSON...); nomes impostos por frameworks; strings visíveis ao usuário final da
-Web UI (podem ter i18n depois — o produto ainda não define público-alvo de idioma).
+Web UI (hoje em inglês, como o resto do produto).
 
 ## Stack
 

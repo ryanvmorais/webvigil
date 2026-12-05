@@ -1,3 +1,8 @@
+/**
+ * The severity, status, confidence and mode badges and the severity summary: a text label and
+ * an icon besides the colour, and the fallback for a value the dashboard does not know. Plain
+ * renders, nothing mocked.
+ */
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 

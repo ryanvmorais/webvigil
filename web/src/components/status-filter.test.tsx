@@ -1,7 +1,14 @@
+/**
+ * The scan-list status filter and its URL parameter. `next/navigation` is a hoisted stand-in that
+ * records each `replace`; the Radix-based `FieldSelect` is swapped for a native `<select>`, which
+ * jsdom can drive with one change event.
+ */
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type { ComponentProps } from "react";
 import { describe, expect, it, vi } from "vitest";
 
+import type { FieldSelect } from "@/components/field-select";
 import { StatusFilter } from "@/components/status-filter";
 
 const { router, searchParams } = vi.hoisted(() => ({
@@ -21,7 +28,7 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => searchParams,
 }));
 vi.mock("@/components/field-select", () => ({
-  FieldSelect: ({ label, value, onValueChange, options }: any) => (
+  FieldSelect: ({ label, value, onValueChange, options }: ComponentProps<typeof FieldSelect>) => (
     <select aria-label={label} value={value} onChange={(e) => onValueChange(e.target.value)}>
       {options.map((o: { value: string; label: string }) => (
         <option key={o.value} value={o.value}>
