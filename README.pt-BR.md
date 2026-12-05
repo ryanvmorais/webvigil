@@ -9,23 +9,13 @@
 [![Image](https://img.shields.io/badge/ghcr.io-webvigil-2496ED?logo=docker&logoColor=white)](https://github.com/ryanvmorais/webvigil/pkgs/container/webvigil)
 ![license](https://img.shields.io/badge/license-Apache%202.0-blue?logo=apache&logoColor=white)
 
-**O WebVigil é um scanner de vulnerabilidades em aplicações web (DAST), open source, para desenvolvedores.**
-É um engine Python e uma CLI que, por padrão, roda checks passivos e seguros para produção e, só
-com uma autorização explícita, um Modo Ativo para XSS refletido e armazenado, SQL injection,
-SSRF, injeção de comandos, XXE, upload de arquivos e mais, com cada achado ativo confirmado contra
-uma linha de base (baseline). Ele escreve relatórios em JSON, SARIF 2.1.0, HTML e Markdown e
-derruba o build com `--fail-on`, então cabe em CI.
+**O WebVigil é um scanner de vulnerabilidades em aplicações web (DAST), open source, para
+desenvolvedores: por padrão ele roda checks passivos, seguros contra produção, e, só com uma
+autorização explícita, um Modo Ativo que confirma cada achado contra uma linha de base (baseline)
+antes de relatá-lo.**
 
-Ele ajuda times a encontrar e corrigir problemas de segurança em aplicações web, tanto **em
-desenvolvimento** (terminal, CI, pré-deploy) quanto **em produção** (checks não intrusivos, seguros
-para rodar em sistemas no ar). O WebVigil vem como um **engine de scan** reutilizável, uma **CLI**
-e um **dashboard web** opcional, construído sobre o mesmo engine.
-
-> **Status:** lançado e mantido: [instale](#instalação). A CLI, os códigos de saída, as chaves de configuração, os ids dos checks e o relatório JSON seguem o
-> [versionamento semântico](docs/stability.md); o que cada versão mudou está no [changelog](CHANGELOG.md). [Escopo e limitações](#escopo-e-limitações) diz o que o
-> WebVigil deliberadamente não faz.
-
-**Instalação:** `pipx install webvigil` (ou `uv tool install webvigil`, ou a imagem `ghcr.io/ryanvmorais/webvigil`). Depois, `webvigil scan https://your-app.example`.
+**Instalação:** `pipx install webvigil` (ou `uv tool install webvigil`, ou a imagem
+`ghcr.io/ryanvmorais/webvigil`). Depois, `webvigil scan https://your-app.example`.
 
 **Site:** [webvigil.ryanmorais.com.br](https://webvigil.ryanmorais.com.br/)
 
@@ -36,32 +26,21 @@ O app de teste tem casos lentos, por tempo, então o scan real leva cerca de um 
 origem está em [`assets/cli-scan-demo.cast`](assets/cli-scan-demo.cast); reproduza com
 `asciinema play`.*
 
-## Instalação
+Apontar um scanner de vulnerabilidades para a própria aplicação costuma terminar de um de dois
+jeitos: uma passada passiva, segura mas cega para falhas de injeção, ou um scan ativo que manda
+payloads de ataque para onde for apontado e relata toda resposta estranha. O segundo não é seguro
+num sistema no ar, e os falsos positivos ensinam o time a parar de ler o relatório.
 
-Python 3.12 ou mais novo. O pacote tem o engine e a CLI; o dashboard e o app de teste que vem
-junto ficam só neste repositório.
+Ele é feito para desenvolvedores e times pequenos que publicam aplicações web e querem a checagem de
+segurança no próprio fluxo: no terminal e no CI (relatórios em JSON, SARIF 2.1.0, HTML e Markdown, e
+`--fail-on` para derrubar o build), antes do deploy e em produção, com os checks passivos não
+intrusivos. O WebVigil vem como um **engine de scan** reutilizável, uma **CLI** e um **dashboard
+web** opcional, construído sobre o mesmo engine.
 
-```bash
-# Instale (ou: uv tool install webvigil, ou: pip install webvigil)
-pipx install webvigil
-
-# Confira que ele roda
-webvigil version
-
-# ou, sem instalar pacotes Python:
-docker run --rm ghcr.io/ryanvmorais/webvigil scan https://your-app.example
-
-# guarde um relatório: com --format ele vai para o stdout, então redirecione no host
-docker run --rm ghcr.io/ryanvmorais/webvigil scan https://your-app.example \
-  --format html > report.html
-
-# re-renderize um scan salvo: monte a pasta que o guarda
-docker run --rm -v "$PWD:/work" ghcr.io/ryanvmorais/webvigil \
-  report /work/scan.json --format html > report.html
-```
-
-A imagem é construída para `linux/amd64` e `linux/arm64` e leva proveniência de build assinada e
-um SBOM (veja [releasing](docs/releasing.md#every-release)). O `webvigil[web]` acrescenta a Web API.
+> **Status:** lançado e mantido: [instale](#instalação). A CLI, os códigos de saída, as chaves de
+> configuração, os ids dos checks e o relatório JSON seguem o [versionamento
+> semântico](docs/stability.md); o que cada versão mudou está no [changelog](CHANGELOG.md). [Escopo
+> e limitações](#escopo-e-limitações) diz o que o WebVigil deliberadamente não faz.
 
 ## O que ele verifica
 
@@ -154,6 +133,35 @@ Achou uma no sistema de outra pessoa com ele? Avise o dono e siga a política de
 ---
 
 ## Início rápido
+
+### Instalação
+
+Python 3.12 ou mais novo. O pacote tem o engine e a CLI; o dashboard e o app de teste que vem
+junto ficam só neste repositório.
+
+```bash
+# Instale (ou: uv tool install webvigil, ou: pip install webvigil)
+pipx install webvigil
+
+# Confira que ele roda
+webvigil version
+
+# ou, sem instalar pacotes Python:
+docker run --rm ghcr.io/ryanvmorais/webvigil scan https://your-app.example
+
+# guarde um relatório: com --format ele vai para o stdout, então redirecione no host
+docker run --rm ghcr.io/ryanvmorais/webvigil scan https://your-app.example \
+  --format html > report.html
+
+# re-renderize um scan salvo: monte a pasta que o guarda
+docker run --rm -v "$PWD:/work" ghcr.io/ryanvmorais/webvigil \
+  report /work/scan.json --format html > report.html
+```
+
+A imagem é construída para `linux/amd64` e `linux/arm64` e leva proveniência de build assinada e
+um SBOM (veja [releasing](docs/releasing.md#every-release)). O `webvigil[web]` acrescenta a Web API.
+
+### Experimente no app de teste
 
 > Os passos abaixo rodam a partir de um clone deste repositório, porque o app de teste vem com
 > ele, e precisam do [uv](https://docs.astral.sh/uv/). `your-app.example` representa **um sistema
@@ -374,7 +382,8 @@ para casar templates de CVEs conhecidas, ou do ZAP para testes manuais conduzido
 
 ## Escopo e limitações
 
-O WebVigil é deliberadamente limitado. É um scanner **in-band** (tira as conclusões só das respostas do próprio alvo, sem um servidor externo esperando retorno): o engine fala só com o alvo,
+O WebVigil é deliberadamente limitado. É um scanner **in-band** (tira as conclusões só das respostas
+do próprio alvo, sem um servidor externo esperando retorno): o engine fala só com o alvo,
 envia um conjunto pequeno e estático de payloads e confirma todo achado ativo contra uma linha de
 base por requisição. Essa linha o mantém rápido, com pouco ruído e seguro de distribuir como
 ferramenta open source sem serviço hospedado, ao custo das classes abaixo. Para cada uma, o que
@@ -464,7 +473,9 @@ pnpm install && pnpm lint && pnpm format:check && pnpm typecheck && pnpm test &&
 pnpm test:e2e
 ```
 
-O portão está versionado em `.githooks/pre-commit`: ative-o uma vez por clone com `git config core.hooksPath .githooks`. Ele roda as checagens de Python quando o commit mexe em algo fora de `web/`, as do front quando mexe em `web/`, e para o commit na primeira falha.
+O portão está versionado em `.githooks/pre-commit`: ative-o uma vez por clone com `git config
+core.hooksPath .githooks`. Ele roda as checagens de Python quando o commit mexe em algo fora de
+`web/`, as do front quando mexe em `web/`, e para o commit na primeira falha.
 
 Veja [docs/](docs/) para a arquitetura, [a stack e por que cada peça foi escolhida](docs/stack.md)
 e um guia para escrever seus próprios checks.
