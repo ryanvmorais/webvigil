@@ -54,7 +54,7 @@ export function FindingsTable({ findings }: { findings: FindingOut[] }) {
   }
 
   return (
-    <Table label="Findings" containerClassName="rounded-md border">
+    <Table label="Findings" containerClassName="@container rounded-md border">
       <TableHeader>
         <TableRow>
           <TableHead className="w-8">
@@ -110,7 +110,11 @@ export function FindingsTable({ findings }: { findings: FindingOut[] }) {
               {isOpen ? (
                 <TableRow id={detailId}>
                   <TableCell colSpan={6} className="bg-muted/40">
-                    <div className="space-y-3 py-2 text-sm">
+                    {/* The detail is as wide as the visible part of the table (`100cqw` of the
+                        scrolling wrapper, less the cell's padding) and stays in view when the
+                        table scrolls sideways. A fixed width keeps a long evidence line from
+                        widening the whole table; the text wraps inside it instead. */}
+                    <div className="sticky left-2 w-[calc(100cqw-1rem)] space-y-3 py-2 text-sm wrap-anywhere">
                       <p>{display(finding.description, { multiLine: true })}</p>
                       <div>
                         <span className="font-semibold">Location. </span>
@@ -125,7 +129,7 @@ export function FindingsTable({ findings }: { findings: FindingOut[] }) {
                           <div className="text-muted-foreground text-xs font-semibold">
                             {display(item.label)}
                           </div>
-                          <pre className="bg-background overflow-x-auto rounded p-2 text-xs">
+                          <pre className="bg-background rounded p-2 text-xs whitespace-pre-wrap">
                             {display(item.content, { multiLine: true })}
                           </pre>
                         </div>
@@ -138,7 +142,7 @@ export function FindingsTable({ findings }: { findings: FindingOut[] }) {
                               href={cweUrl(id)}
                               target="_blank"
                               rel="noreferrer noopener"
-                              className="underline"
+                              className="whitespace-nowrap underline"
                             >
                               CWE-{id}
                             </a>
@@ -146,7 +150,9 @@ export function FindingsTable({ findings }: { findings: FindingOut[] }) {
                         </div>
                       ) : null}
                       {finding.references.length > 0 ? (
-                        <ul className="list-inside list-disc">
+                        // 6 px between items: a link's 24 px touch area (WCAG 2.5.8) does not
+                        // reach its neighbour.
+                        <ul className="list-inside list-disc space-y-1.5">
                           {finding.references.map((href) => (
                             <li key={href}>
                               {isHttpUrl(href) ? (

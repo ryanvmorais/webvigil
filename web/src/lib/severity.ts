@@ -28,7 +28,7 @@ export function isSeverityName(value: string): value is SeverityName {
 }
 
 export const CONFIDENCE_LABEL: Record<string, string> = {
-  LOW: "Low confidence",
-  MEDIUM: "Medium confidence",
-  HIGH: "High confidence",
+  LOW: "Low",
+  MEDIUM: "Medium",
+  HIGH: "High",
 };

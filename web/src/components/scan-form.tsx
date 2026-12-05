@@ -117,7 +117,13 @@ export function ScanForm() {
             <FormItem>
               <FormLabel>Target</FormLabel>
               <FormControl>
-                <Input placeholder="https://example.com" autoComplete="off" {...field} />
+                {/* The URL keyboard; type="url" would refuse a target with no scheme. */}
+                <Input
+                  placeholder="https://example.com"
+                  autoComplete="off"
+                  inputMode="url"
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>

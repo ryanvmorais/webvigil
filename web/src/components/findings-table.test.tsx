@@ -267,6 +267,36 @@ describe("FindingsTable", () => {
     expect(screen.getByRole("region", { name: "Findings" })).toHaveAttribute("tabindex", "0");
   });
 
+  // jsdom has no layout: these pin the classes, and the e2e smoke test measures the result in a
+  // real browser (an open finding never widens the table past its visible width).
+  it("sizes an open detail to the visible width of the table, wrapping long evidence", async () => {
+    const user = userEvent.setup();
+    render(<FindingsTable findings={[makeFinding({ fingerprint: "w" })]} />);
+    expect(screen.getByRole("region", { name: "Findings" })).toHaveClass("@container");
+    await user.click(screen.getByRole("button", { name: /^Expand finding:/ }));
+    const detail = document.querySelector("#finding-detail-w td > div");
+    expect(detail).toHaveClass("sticky", "left-2", "w-[calc(100cqw-1rem)]", "wrap-anywhere");
+    expect(document.querySelector("#finding-detail-w pre")).toHaveClass("whitespace-pre-wrap");
+  });
+
+  it("spaces the reference links for a finger and keeps a CWE link on one line", async () => {
+    const user = userEvent.setup();
+    render(
+      <FindingsTable
+        findings={[
+          makeFinding({
+            fingerprint: "g",
+            cwe: [693],
+            references: ["https://example.org/a", "https://example.org/b"],
+          }),
+        ]}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: /^Expand finding:/ }));
+    expect(screen.getByRole("list")).toHaveClass("space-y-1.5");
+    expect(screen.getByRole("link", { name: "CWE-693" })).toHaveClass("whitespace-nowrap");
+  });
+
   it("grows the expand button's touch target to 44 px without growing the row", () => {
     // 16 px icon + 2 x 14 px padding = 44 px; the -14 px margin gives the space back
     render(<FindingsTable findings={[makeFinding({ fingerprint: "t" })]} />);

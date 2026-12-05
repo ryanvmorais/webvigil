@@ -68,6 +68,13 @@ describe("ScanForm", () => {
     expect(screen.getByLabelText("Delay between requests (ms)")).toHaveValue(300);
   });
 
+  it("asks a phone for the URL keyboard on Target, without the browser's URL validation", () => {
+    renderWithClient(<ScanForm />);
+    const target = screen.getByLabelText("Target");
+    expect(target).toHaveAttribute("inputmode", "url");
+    expect(target).not.toHaveAttribute("type", "url");
+  });
+
   it("blocks an active scan with no authorization and shows the warning", async () => {
     const user = userEvent.setup();
     const posted = vi.fn();

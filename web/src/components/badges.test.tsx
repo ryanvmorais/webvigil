@@ -60,18 +60,30 @@ describe("StatusBadge", () => {
 });
 
 describe("ConfidenceBadge", () => {
+  /** The text a sighted reader sees: everything but the screen-reader-only part. */
+  function visibleText(badge: Element): string {
+    return [...badge.childNodes]
+      .filter((node) => !(node instanceof Element && node.classList.contains("sr-only")))
+      .map((node) => node.textContent)
+      .join("");
+  }
+
   it.each([
-    ["LOW", "Low confidence"],
-    ["MEDIUM", "Medium confidence"],
-    ["HIGH", "High confidence"],
-  ])("spells out the confidence level %s", (confidence, label) => {
-    render(<ConfidenceBadge confidence={confidence} />);
-    expect(screen.getByText(label)).toBeInTheDocument();
+    ["LOW", "Low"],
+    ["MEDIUM", "Medium"],
+    ["HIGH", "High"],
+  ])("shows the level %s alone and spells it out to a screen reader", (confidence, level) => {
+    const { container } = render(<ConfidenceBadge confidence={confidence} />);
+    const badge = container.firstElementChild as Element;
+    expect(visibleText(badge)).toBe(level);
+    expect(badge.textContent).toBe(`${level} confidence`);
   });
 
-  it("spells out a level it does not know", () => {
-    render(<ConfidenceBadge confidence="CERTAIN" />);
-    expect(screen.getByText("CERTAIN confidence")).toBeInTheDocument();
+  it("shows a level it does not know as it came", () => {
+    const { container } = render(<ConfidenceBadge confidence="CERTAIN" />);
+    const badge = container.firstElementChild as Element;
+    expect(visibleText(badge)).toBe("CERTAIN");
+    expect(badge.textContent).toBe("CERTAIN confidence");
   });
 });
 
