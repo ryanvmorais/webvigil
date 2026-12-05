@@ -12,13 +12,12 @@ The account side is set up once by the maintainer and is not part of this reposi
 [`release.yml`](../.github/workflows/release.yml) relies on:
 
 - **PyPI and TestPyPI** each have a trusted publisher for this repository, the workflow
-  `release.yml` and the environment `pypi` (PyPI) or `testpypi` (TestPyPI). For a project that
-  does not exist yet this is a *pending publisher*, which creates it on the first upload.
+  `release.yml` and the environment `pypi` (PyPI) or `testpypi` (TestPyPI).
 - **GitHub** has the environments `pypi` and `testpypi`. `pypi` requires a reviewer, so the
   publish job waits for an approval, a second gate after the Release.
 - **The container image** is pushed to `ghcr.io/ryanvmorais/webvigil` with the workflow's own
-  `GITHUB_TOKEN`. The package is created private on the first push and has to be made public
-  once, or nobody else can pull it. The image's `source` label links it to this repository.
+  `GITHUB_TOKEN`. The package is public, and the image's `source` label links it to this
+  repository.
 
 ## When to release
 

@@ -56,7 +56,7 @@ form-urlencoded body, and reads the answer as a page. It writes to the target; s
 - **No leaf-level JSON-body fuzzing.** An `application/json` request body is synthesised and
   sent with the baseline request, but its individual fields are **not** enumerated as
   injection points. A JSON-only `POST` operation with no path parameters therefore
-  contributes nothing to fuzz — reach it with a form body, or wait for a follow-up spec.
+  contributes nothing to fuzz; reach it with a form body instead.
 - **Local `$ref` only.** `#/components/…` / `#/definitions/…` pointers are resolved (cycles
   are broken with a placeholder). A `$ref` to another file or a URL is skipped with a
   warning.

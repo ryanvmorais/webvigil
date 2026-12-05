@@ -400,8 +400,8 @@ OAST server (interactsh). (c) Wait and do the whole thing — blind included —
 cases that matter most (metadata → credentials, loopback, `file://`). It needs no change to
 "the engine talks only to the target". A timing signal is environment-sensitive and hard to
 test deterministically; a public OAST server sends callback tokens — and anything the
-target exfiltrates — to a third party. Both belong with a future **opt-in** blind-SSRF spec
-(`011-ssrf-oast`), the way the online OSV provider followed spec 004 as spec 010. Shipping
+target exfiltrates — to a third party. Both would need an out-of-band collaborator, which
+WebVigil does not run ([`docs/notes/why-not-oast.md`](../../docs/notes/why-not-oast.md)). Shipping
 only what can be proven cleanly is the right call for a tool meant to be trustworthy.
 
 **Trade-off.** Genuinely blind SSRF (no reflected body, no error, no gateway status) is a

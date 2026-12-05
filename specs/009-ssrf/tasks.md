@@ -139,10 +139,8 @@ Baseline at spec 010 close: **587 passed**.
 - [x] `README.md`: coverage table `v0.9` row (in-band SSRF, link to the docs section);
   a `--mode active` SSRF note near the injection quick-start line if useful. `CLAUDE.md`:
   layer-3 `webvigil.checks.injection` paragraph gains `injection.ssrf.*` (in-band only,
-  no collaborator, no config); `Estado` line → `009-ssrf` concluída, roadmap now clear
-  except a future `011-ssrf-oast`. `specs/README.md`: `009-ssrf` roadmap row → **done**
-  (`v0.9`) with the link; add a `>`-note that blind SSRF was split out to a future opt-in
-  `011-ssrf-oast` (parallel to 010 following 004). — RNF-08
+  no collaborator, no config); `Estado` line → `009-ssrf` concluída, roadmap now clear. `specs/README.md`: `009-ssrf` roadmap row → **done**
+  (`v0.9`) with the link; add a `>`-note that blind SSRF is out of scope. — RNF-08
 - [x] Set all three `009` spec files to `status: done`; add an "Implementation notes"
   section to `design.md` (final payload / signature contents, whether any obfuscated URL
   form had to be dropped for `httpx`, the pytest delta, the `pages_scanned` change,

@@ -395,10 +395,11 @@ usar no lugar.
   Collaborator ou o [interactsh](https://github.com/projectdiscovery/interactsh). Contexto:
   [por que o WebVigil não faz detecção cega, fora de banda](docs/notes/why-not-oast.md).
 
-- **Algumas classes de scan ativo.** Injeção de código por `eval()`, NoSQL injection, HTTP
-  parameter pollution, remote file inclusion, DOM XSS e bypass de autenticação por verbo ficam de
-  fora: cada uma está adiada, não tem um oráculo in-band confiável ou precisa de um navegador. A
-  tabela completa do que é coberto e do que não é, com o motivo de cada um, está em
+- **Algumas classes de scan ativo.** Injeção de código por `eval()`, NoSQL injection, HTTP parameter
+  pollution, remote file inclusion, DOM XSS e bypass de autenticação por verbo ficam de fora: cada
+  uma depende da linguagem do servidor ou de um modelo de autorização, não tem um oráculo in-band
+  confiável ou precisa de um navegador. A tabela completa do que é coberto e do que não é, com o
+  motivo de cada um, está em
   [`docs/active-injection.md`](docs/active-injection.md#coverage-boundaries).
 
 - **Autenticação.** O WebVigil se autentica com um cookie (`--cookie`) ou um cabeçalho

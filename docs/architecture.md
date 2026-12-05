@@ -169,5 +169,6 @@ CSRF confirmation) and `018-post-form-crawl` (the crawler's opt-in `POST` phase)
 nonce-based Content-Security-Policy) and `023-httpx2-migration` (the engine's move from httpx
 to httpx2) and `024-secret-values` (one type for every credential and session value) and
 `025-safe-output` (redaction, size bounds and control-character neutralization for every
-output) and `026-destination-policy` (one place decides what each URL may receive);
-`027-security-regression-gates` is approved and not yet implemented.
+output) and `026-destination-policy` (one place decides what each URL may receive) and
+`027-security-regression-gates` (inventories of sensitive points and a failure suite for every
+scan stage).

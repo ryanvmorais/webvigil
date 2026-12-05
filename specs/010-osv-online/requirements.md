@@ -21,7 +21,7 @@ detected-technology inventory carrying the rest.
 004 ships **exactly one** provider: `RetireJsProvider`, backed entirely by a vendored,
 offline copy of the Retire.js community database
 (`src/webvigil/checks/deps/data/retirejs.json`). That was a deliberate scope cut, recorded
-at the time (Resolved decision 1, `memory/osv-provider-deferred`): keep 004 fully offline
+at the time (Resolved decision 1 of spec 004): keep 004 fully offline
 and shippable, and design the seam so an **online** provider can be dropped in later
 without touching the fingerprinter or the checks.
 

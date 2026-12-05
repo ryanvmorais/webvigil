@@ -43,8 +43,8 @@ jobs:
           - os: linux
             runner: ubuntu-26.04
             label: ""
-          # The one exception to the ubuntu-26.04 rule: Windows is where the paths, the line endings
-          # and the console encoding differ.
+          # Every other job runs on the pinned ubuntu-26.04 label, never ubuntu-latest. Windows is the
+          # one exception: it is where the paths, the line endings and the console encoding differ.
           - os: windows
             runner: windows-2025
             label: "Windows, "

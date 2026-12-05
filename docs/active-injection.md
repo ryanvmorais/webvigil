@@ -460,7 +460,7 @@ held since spec 006. What that leaves out, and why:
 |---|---|
 | DOM XSS, client-side prototype pollution | needs a JavaScript engine — out of scope since spec 001. |
 | Blind SSRF / XSS / command injection, out-of-band XXE | needs a hosted collaborator (Burp Collaborator, interactsh). Pair WebVigil with your own; see [`docs/notes/why-not-oast.md`](notes/why-not-oast.md). |
-| `eval()` code injection (PHP / Node / Ruby / Python) | deferred; the payload syntax depends on the host language and on whether the value lands in a string literal or a bare expression, so it is a spec of its own. Expression-language injection (SpEL / OGNL / JEXL / MVEL / Unified EL) is covered by `injection.el` (spec 016). |
+| `eval()` code injection (PHP / Node / Ruby / Python) | the payload syntax depends on the host language and on whether the value lands in a string literal or a bare expression, so no single in-band probe proves it. Expression-language injection (SpEL / OGNL / JEXL / MVEL / Unified EL) is covered by `injection.el` (spec 016). |
 | NoSQL injection, HTTP parameter pollution | no reliable in-band oracle — high false-positive rate. |
 | Remote file inclusion | the blind form needs a collaborator; the in-band form overlaps SSRF / traversal. |
 | Verb-based auth bypass | needs a stateful login flow *and* a per-route authorization model WebVigil does not have (session fixation, logout invalidation and weak ids are covered since spec 020). |

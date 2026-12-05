@@ -146,7 +146,7 @@ directive would rewrite its own requests to `https`.
   gets the policy.
 - **No `Strict-Transport-Security`.** It only means something over HTTPS, so whoever terminates TLS
   in front of the dashboard sets it.
-- **Left for later.** Trusted Types, a `report-to` endpoint and Next's experimental SRI hash policy.
+- **Not used.** Trusted Types, a `report-to` endpoint and Next's experimental SRI hash policy.
 - **Tests.** `csp.test.ts` and `proxy.test.ts` pin the policy and the matcher (compiled by Next's own
   function, as `next build` does); the e2e suite reads one
   header with a matching nonce off the built dashboard, and the end-to-end flow (including opening the
