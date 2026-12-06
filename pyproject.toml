@@ -185,7 +185,8 @@ ignore = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["webvigil"]
+# `audit_severity` is a script, imported by its tests from `scripts/` (see `pythonpath` below).
+known-first-party = ["webvigil", "audit_severity"]
 
 [tool.ruff.lint.pydocstyle]
 # Google sections (`Args:`, `Returns:`, `Raises:`), as in the docstrings.
@@ -234,7 +235,9 @@ testpaths = ["tests"]
 asyncio_mode = "auto"
 # A wider loop is an explicit `loop_scope=` on the fixture, never inherited from its scope (#312).
 asyncio_default_fixture_loop_scope = "function"
-pythonpath = ["."]
+# The root, for `tests.*`; and `scripts/`, where the audit filter lives, imported by its test without
+# turning the folder into a package.
+pythonpath = [".", "scripts"]
 # Declares the marker that `tests/http_mock.py` reads, so pytest does not flag it as unknown.
 markers = [
     "httpx_mock(*, assert_all_responses_were_requested=True): configure the `httpx_mock` fixture.",

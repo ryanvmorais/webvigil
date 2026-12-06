@@ -1,7 +1,8 @@
 # Weekly CVE audit of the dependencies (pip-audit over uv.lock).
 # It exists because CI only runs on PRs and Dependabot does not always open a fix PR:
-# a CVE published after the last PR would go unnoticed. A red run = a known
-# vulnerability in the lock; GitHub emails whoever last edited the cron.
+# a CVE published after the last PR would go unnoticed. A red run = a vulnerability of high,
+# critical or unknown severity in the lock (scripts/audit_severity.py; low and moderate go to the
+# log and wait for the normal update); GitHub emails whoever last edited the cron.
 #
 # Audits the whole lock (runtime, extras and dev groups), without needing the project
 # to depend on pip-audit. The tool runs with the same 7-day cooldown as the other
@@ -48,4 +49,12 @@ jobs:
       # --no-deps: the export already has the full, locked graph; without it pip-audit
       # would resolve again and audit a set that is not the lock's.
       - name: pip-audit (known CVEs)
-        run: uvx --exclude-newer "7 days" pip-audit --requirement requirements-audit.txt --no-deps --disable-pip
+        run: |
+          uvx --exclude-newer "7 days" pip-audit --requirement requirements-audit.txt \
+            --no-deps --disable-pip --format json --output audit.json || true
+
+      # Only high, critical or unknown severity fails: it is the one that justifies updating before
+      # the 7-day wait. Low and moderate go to the log and wait for the normal update. pip-audit's
+      # own exit code (1 on any advisory) is set aside; without the report, the filter fails.
+      - name: Fail only on high, critical or unknown severity
+        run: uv run --no-project scripts/audit_severity.py audit.json
