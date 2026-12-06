@@ -76,7 +76,7 @@ scanner was run.
 WebVigil runs in **Safe Mode** by default: it only observes responses, headers, TLS
 configuration, cookies, and page content. It never sends attack payloads and is safe to
 point at production. The one request it adds beyond plain page fetches is a single GET
-with an `Origin` header, used to detect reflective CORS — still a read-only GET, still
+with an `Origin` header, used to detect reflective CORS; it is still a read-only GET, still
 restricted to the target scope.
 
 **Active Mode** (payload injection: XSS, SQLi, SSRF, etc.) is opt-in, requires an explicit
@@ -250,7 +250,7 @@ followed by one line per finding (the recording at the top of this page).
 
 With `--format` it writes the report to stdout (or `--output PATH`), so you can pipe it.
 
-Use in CI — fail the build on high-severity findings:
+Use in CI to fail the build on high-severity findings:
 
 ```bash
 uv run webvigil scan "$TARGET_URL" --format sarif --output results.sarif --fail-on high
@@ -307,7 +307,7 @@ See [docs/web-api.md](docs/web-api.md) for configuration, auth, and backup.
 
 A Next.js dashboard for the Web API: first-run setup, login, scan history, a new-scan form,
 scan detail with filterable findings, report preview and download, the check catalogue, and
-a settings screen. It is a thin client of the API — it never talks to the engine.
+a settings screen. It is a thin client of the API: it never talks to the engine.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/ryanvmorais/webvigil/main/assets/webvigil-dashboard-findings-search-filter-evidence-1-10-still.png">
@@ -368,7 +368,7 @@ webvigil` gives the engine and the CLI, and `webvigil[web]` adds the Web API.
 
 _Comparison checked against the official documentation in November 2026._
 
-WebVigil isn't a replacement for either — pair it with [Nuclei](https://github.com/projectdiscovery/nuclei)
+WebVigil isn't a replacement for either: pair it with [Nuclei](https://github.com/projectdiscovery/nuclei)
 for known-CVE template matching, or ZAP for manual, proxy-driven testing. See
 [Scope and limitations](#scope-and-limitations) for the full boundary.
 
@@ -381,7 +381,7 @@ target's own responses, with no external server waiting for a callback): the eng
 the
 target, sends a small static set of payloads, and confirms every active finding against a
 per-request baseline. That line keeps it fast, low-noise, and safe to distribute as an
-open-source tool with no hosted service — at the cost of the classes below. For each, the thing
+open-source tool with no hosted service, at the cost of the classes below. For each, the thing
 to reach for instead.
 
 - **JavaScript-rendered apps.** The crawler parses HTML; it runs no headless browser, so a
@@ -394,8 +394,8 @@ to reach for instead.
   OOB XXE, blind stored XSS with no reflected marker, and HTTP request smuggling all need
   either a collaborator server the scanner hosts (public domain, DNS/HTTP listeners) or
   raw-socket control of request framing. Both cross the "engine talks only to the target"
-  rule. *Instead:* pair WebVigil with your own collaborator — Burp Collaborator,
-  [interactsh](https://github.com/projectdiscovery/interactsh). Background:
+  rule. *Instead:* pair WebVigil with your own collaborator, such as Burp Collaborator
+  or [interactsh](https://github.com/projectdiscovery/interactsh). Background:
   [why WebVigil does no blind, out-of-band detection](docs/notes/why-not-oast.md).
 
 - **Some active-scan classes.** `eval()` code injection, NoSQL injection, HTTP parameter pollution,
@@ -405,7 +405,7 @@ to reach for instead.
   [`docs/active-injection.md`](docs/active-injection.md#coverage-boundaries).
 
 - **Authentication.** WebVigil authenticates with a **static** cookie (`--cookie`) or
-  header (`--header`) you supply, or — in Active Mode — logs in to a **form** itself
+  header (`--header`) you supply, or, in Active Mode, logs in to a **form** itself
   (`--login-url`) and re-logs in when the session drops. It does not drive CAPTCHA, MFA,
   an SSO / OAuth flow or a JSON token login. It checks session security (weak ids,
   fixation, a logout that does not invalidate) but never guesses an id. *Instead:* log in
@@ -427,7 +427,7 @@ to reach for instead.
   disk. WebVigil stops at proof.
 
 - **API-scanning edges.** `--openapi` reads **JSON** only (convert a YAML document first)
-  and fuzzes query / path / form-urlencoded-body parameters — not individual fields of a
+  and fuzzes query / path / form-urlencoded-body parameters, not individual fields of a
   JSON request body. See [API scanning](docs/api-scanning.md).
 
 - **Network boundaries.** A scan of a public target never connects to a loopback, private or
@@ -477,7 +477,7 @@ guide to writing your own checks.
 
 ## Design notes
 
-Short essays on the reasoning behind specific decisions — the *why* behind a spec's ADRs,
+Short essays on the reasoning behind specific decisions: the *why* behind a spec's ADRs,
 written up on their own. Full index in [docs/notes/](docs/notes/).
 
 - [The OAST problem: why WebVigil does no blind, out-of-band detection](docs/notes/why-not-oast.md)
