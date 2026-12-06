@@ -149,7 +149,7 @@ Camadas, de cima para baixo:
    que não seja o do próprio servidor (o `Host`, ou o `X-Forwarded-Host` do proxy do dashboard) nem esteja em
    `web.cors_origins` leva `403` (`api/origin_check.py`); sem `Origin` (curl, CLI) passa. Toda resposta de
    relatório manda `nosniff`, e a de HTML também `Content-Security-Policy: sandbox; default-src 'none';
-style-src 'unsafe-inline'`. Toda resposta leva `Cache-Control: no-store` (`api/cache_control.py`), e
+   style-src 'unsafe-inline'`. Toda resposta leva `Cache-Control: no-store` (`api/cache_control.py`), e
    cada login, troca de senha e setup, aceito ou recusado, vira uma linha no logger
    `webvigil.api.events` (`api/events.py`, sem a senha; o `serve` o liga ao handler do uvicorn).
 6. **Web UI** (`web/`) — dashboard Next.js (App Router). Cliente fino da Web API: nunca fala
@@ -191,7 +191,6 @@ no CI. `webvigil.cli` e `webvigil.api` não se importam. A Web UI só fala com a
     item acima, acompanhada por uma issue.
 
   Na dúvida, o nível de cima.
-
 - Estado: as specs `001` a `027` estão **concluídas**; escopo, issue e entrega de cada uma na tabela "Roadmap" do [`specs/README.md`](specs/README.md), e o que cada versão trouxe no [`CHANGELOG.md`](CHANGELOG.md). Os limites (detecção cega/OAST, request smuggling, YAML no `--openapi`) estão em "Scope and limitations" do [`README.md`](README.md).
 - **Releases:** PyPI, `ghcr.io/ryanvmorais/webvigil` e GitHub Releases desde a `v1.0.0`. Como cortar uma versão e o molde das notas: [`docs/releasing.md`](docs/releasing.md); compatibilidade: [`docs/stability.md`](docs/stability.md). ⚠️ Toda mudança visível ao usuário entra em `[Unreleased]` do [`CHANGELOG.md`](CHANGELOG.md) **no mesmo PR**. ⚠️ Ao subir a versão, rode `uv run python scripts/dump-openapi.py` e `pnpm gen:api` (o `web/openapi.json` carrega `info.version`). ⚠️ `schema_version` (`SCHEMA_VERSION` em `core/result.py`): campo novo mantém; remover, renomear ou retipar sobe a versão e é major. O engine usa só o backend Lexbor do `selectolax` (`selectolax.lexbor`). Publicar uma versão é ato do mantenedor.
 - Commits em inglês, padrão Conventional Commits.
