@@ -68,7 +68,7 @@ pnpm test:e2e                         # Playwright: setup → scan → report �
 
 **Windows no CI** (issue #225): o job `quality` roda a matriz `python-version` × `os` (Linux em `ubuntu-26.04`, Windows em `windows-2025`: rótulos fixos, nunca `-latest`). Os outros jobs rodam só no Linux; o Windows entra nesse job, e só nele, porque o pacote declara `Operating System :: OS Independent` e o CI testa o que o classifier afirma. Os checks do Linux mantêm os nomes `quality (3.12)` etc. (o ruleset `proteger-main` os exige); os do Windows são `quality (Windows, 3.12)` etc. e **não são obrigatórios**. `package`, `docker`, `web` e `compose` ficam só no Linux.
 
-**CodeQL** (`.github/workflows/codeql.yml`): analisa `actions`, `javascript-typescript` e `python` em push e PR na `main` e 1x por semana (domingo 09:00 de São Paulo, para pegar queries novas). **pip-audit semanal** (`.github/workflows/pip-audit.yml`, #207): toda segunda 09:00 de São Paulo (e à mão), roda o `pip-audit` sobre o `uv.lock` inteiro (runtime, extras e grupos dev), porque o CI só roda em PR e o Dependabot nem sempre abre PR de correção. Run vermelho = CVE no lock; a resposta é subir o `uv.lock` para a versão corrigida. **Varredura semanal da imagem publicada** (`.github/workflows/image-scan.yml`): no mesmo horário, o Trivy aplica o portão do release (HIGH e CRITICAL com correção) à `ghcr.io/ryanvmorais/webvigil:latest`; run vermelho = release patch na hora. Fora disso, renovação de dependência e digest de imagem esperam o ciclo de 4 semanas (`docs/releasing.md`, "When to release").
+**CodeQL** (`.github/workflows/codeql.yml`): analisa `actions`, `javascript-typescript` e `python` em push e PR na `main` e 1x por semana (domingo 09:00 de São Paulo, para pegar queries novas). **pip-audit semanal** (`.github/workflows/pip-audit.yml`, #207): toda segunda 09:00 de São Paulo (e à mão), roda o `pip-audit` sobre o `uv.lock` inteiro (runtime, extras e grupos dev), porque o CI só roda em PR e o Dependabot nem sempre abre PR de correção. O relatório do pip-audit passa por `scripts/audit_severity.py` (busca a severidade no OSV), que só reprova em severidade alta, crítica ou desconhecida: baixa e moderada saem no log e esperam a atualização normal. Run vermelho = CVE de severidade alta, crítica ou desconhecida no lock; a resposta é subir o `uv.lock` para a versão corrigida. **Varredura semanal da imagem publicada** (`.github/workflows/image-scan.yml`): no mesmo horário, o Trivy aplica o portão do release (HIGH e CRITICAL com correção) à `ghcr.io/ryanvmorais/webvigil:latest`; run vermelho = release patch na hora. Fora disso, renovação de dependência e digest de imagem esperam o ciclo de 4 semanas (`docs/releasing.md`, "When to release").
 
 ## Arquitetura (resumo)
 
@@ -149,7 +149,7 @@ Camadas, de cima para baixo:
    que não seja o do próprio servidor (o `Host`, ou o `X-Forwarded-Host` do proxy do dashboard) nem esteja em
    `web.cors_origins` leva `403` (`api/origin_check.py`); sem `Origin` (curl, CLI) passa. Toda resposta de
    relatório manda `nosniff`, e a de HTML também `Content-Security-Policy: sandbox; default-src 'none';
-   style-src 'unsafe-inline'`. Toda resposta leva `Cache-Control: no-store` (`api/cache_control.py`), e
+style-src 'unsafe-inline'`. Toda resposta leva `Cache-Control: no-store` (`api/cache_control.py`), e
    cada login, troca de senha e setup, aceito ou recusado, vira uma linha no logger
    `webvigil.api.events` (`api/events.py`, sem a senha; o `serve` o liga ao handler do uvicorn).
 6. **Web UI** (`web/`) — dashboard Next.js (App Router). Cliente fino da Web API: nunca fala
@@ -191,6 +191,7 @@ no CI. `webvigil.cli` e `webvigil.api` não se importam. A Web UI só fala com a
     item acima, acompanhada por uma issue.
 
   Na dúvida, o nível de cima.
+
 - Estado: as specs `001` a `027` estão **concluídas**; escopo, issue e entrega de cada uma na tabela "Roadmap" do [`specs/README.md`](specs/README.md), e o que cada versão trouxe no [`CHANGELOG.md`](CHANGELOG.md). Os limites (detecção cega/OAST, request smuggling, YAML no `--openapi`) estão em "Scope and limitations" do [`README.md`](README.md).
 - **Releases:** PyPI, `ghcr.io/ryanvmorais/webvigil` e GitHub Releases desde a `v1.0.0`. Como cortar uma versão e o molde das notas: [`docs/releasing.md`](docs/releasing.md); compatibilidade: [`docs/stability.md`](docs/stability.md). ⚠️ Toda mudança visível ao usuário entra em `[Unreleased]` do [`CHANGELOG.md`](CHANGELOG.md) **no mesmo PR**. ⚠️ Ao subir a versão, rode `uv run python scripts/dump-openapi.py` e `pnpm gen:api` (o `web/openapi.json` carrega `info.version`). ⚠️ `schema_version` (`SCHEMA_VERSION` em `core/result.py`): campo novo mantém; remover, renomear ou retipar sobe a versão e é major. O engine usa só o backend Lexbor do `selectolax` (`selectolax.lexbor`). Publicar uma versão é ato do mantenedor.
 - Commits em inglês, padrão Conventional Commits.
