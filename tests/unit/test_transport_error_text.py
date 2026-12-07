@@ -73,8 +73,7 @@ _CREDENTIAL = "markerCREDENTIAL91bc"
 _RAW_TEXT = f"refused header value b'{_CREDENTIAL}' near {_TRANSPORT}"
 _PATH_PARAMETER = f";sid={_CREDENTIAL}"
 _SECRET_URL = (
-    f"https://user:{_CREDENTIAL}@example.com/app{_PATH_PARAMETER}"
-    f"?token={_CREDENTIAL}#{_CREDENTIAL}"
+    f"https://user:{_CREDENTIAL}@example.com/app{_PATH_PARAMETER}?token={_CREDENTIAL}#{_CREDENTIAL}"
 )
 # A target may not carry userinfo (it is refused, spec 024 RF-09); the rest of a URL still can.
 _SECRET_TARGET = f"https://example.com/app{_PATH_PARAMETER}?token={_CREDENTIAL}#{_CREDENTIAL}"
@@ -211,8 +210,7 @@ _STOPS = {
     "target": _Stop(
         (),
         {},
-        "the target did not answer: request to https://example.com/app failed: "
-        "RemoteProtocolError",
+        "the target did not answer: request to https://example.com/app failed: RemoteProtocolError",
     ),
     "login": _Stop(
         (

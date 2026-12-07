@@ -305,9 +305,7 @@ def test_a_search_form_is_never_a_state_change() -> None:
     assert state_change_signal(form) is None
     assert state_change_signal(
         _typed_form("https://example.com/items", ("remove_duplicates", "checkbox"))
-    ) == (
-        "destructive verb"
-    )  # the control: the same field off a search form
+    ) == ("destructive verb")  # the control: the same field off a search form
 
 
 def test_a_destructive_verb_over_get_is_a_state_change() -> None:

@@ -129,8 +129,7 @@ class Fingerprinter:
 
         if urls_capped:
             result.warnings.append(
-                "dependency fingerprinting stopped at "
-                f"{_MAX_RESOURCE_URLS} distinct resource URLs"
+                f"dependency fingerprinting stopped at {_MAX_RESOURCE_URLS} distinct resource URLs"
             )
         if inline.exhausted:
             result.warnings.append(

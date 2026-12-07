@@ -876,9 +876,13 @@ async def test_opt_in_passes_do_not_run_without_their_switch(scan) -> None:
     assert not any(entry.startswith("GET /guestbook/e/") for entry in log)
     app = scan.holder["app"]
     assert not [e for e in app.state.csrf_log if "wvcsrf" in e[3]]  # type: ignore[attr-defined]
-    assert not [  # type: ignore[attr-defined]
-        e for e in app.state.post_log if any(str(v).startswith("wvcrawl") for v in e[2].values())
-    ]
+    assert (
+        not [  # type: ignore[attr-defined]
+            e
+            for e in app.state.post_log
+            if any(str(v).startswith("wvcrawl") for v in e[2].values())
+        ]
+    )
     assert not any(w.startswith(("POST crawl:", "CSRF confirmation:")) for w in result.warnings)
     # the passive finding for the tokenless form is untouched (spec 017 RF-10)
     assert any(

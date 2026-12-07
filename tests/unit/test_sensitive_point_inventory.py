@@ -320,8 +320,7 @@ SENSITIVE_POINTS: Final[Mapping[str, str]] = {
     "webvigil.core.orchestrator:Orchestrator._osv_lookup error collection:warnings.append": (
         "OsvLookupError words (path, status, failure_kind); " + _SINKS
     ),
-    "webvigil.core.orchestrator:Orchestrator._run_checks._run_one error "
-    "collection:errors.append": (
+    "webvigil.core.orchestrator:Orchestrator._run_checks._run_one error collection:errors.append": (
         "_check_error_message keeps the exception's type name; the traceback keeps frames only"
     ),
     "webvigil.core.result:ScanResult._not_from_the_future message ValueError": (

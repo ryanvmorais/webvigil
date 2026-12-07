@@ -567,8 +567,7 @@ def _signature_hit(point: InjectionPoint, signature: _Signature) -> InjectionHit
         severity=Severity.HIGH,
         confidence=Confidence.MEDIUM,
         title=(
-            f"Expression-language injection ({signature.dialect}) "
-            f"via the '{point.param}' parameter"
+            f"Expression-language injection ({signature.dialect}) via the '{point.param}' parameter"
         ),
         payload=signature.payload,
         evidence=(

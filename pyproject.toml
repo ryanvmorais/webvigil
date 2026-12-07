@@ -196,6 +196,10 @@ convention = "google"
 # FastAPI's parameter markers are designed to be called in argument defaults.
 extend-immutable-calls = ["fastapi.Query", "fastapi.Path", "fastapi.Body", "fastapi.Header"]
 
+[tool.ruff.format]
+# Markdown stays as written: the code blocks in specs/ and docs/ are reading sketches.
+exclude = ["*.md"]
+
 # --- Format (black) ---------------------------------------------------------
 [tool.black]
 line-length = 100
