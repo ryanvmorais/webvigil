@@ -399,8 +399,7 @@ async def test_echoed_sentinel_and_volatile_values_do_not_make_responses_differ(
     def echoing(fields: dict[str, str], headers: dict[str, str]) -> Response:
         n = next(served)
         return _resp(
-            f"<p>hello {fields['display_name']} at 2026-10-06T12:00:{n:02d}Z, "
-            f"request {n:016x}</p>"
+            f"<p>hello {fields['display_name']} at 2026-10-06T12:00:{n:02d}Z, request {n:016x}</p>"
         )
 
     _, http, hits = await _run(_TOKEN_FORM, echoing)

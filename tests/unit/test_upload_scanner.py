@@ -352,7 +352,11 @@ async def test_an_answer_with_many_links_spends_at_most_the_per_form_cap() -> No
     """The links the target lists are capped, and retrievals count against the form's cap."""
     http = _ManyLinks()
     scanner = UploadScanner(
-        http, _TARGET, ScanConfig(), (make_page(),), (_UPLOAD_FORM,)  # type: ignore[arg-type]
+        http,
+        _TARGET,
+        ScanConfig(),
+        (make_page(),),
+        (_UPLOAD_FORM,),  # type: ignore[arg-type]
     )
     await scanner._probe_form(_UPLOAD_FORM)
     assert len({url for url in http.gets if "/u/" in url}) <= _MAX_REPORTED_URLS

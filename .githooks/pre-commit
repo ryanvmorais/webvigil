@@ -3,7 +3,7 @@
 # Versioned Git pre-commit hook: the quality gate, in check mode.
 #
 # Runs the checks of the CI "quality" and "web" jobs (.github/workflows/ci.yml) without
-# changing any file (to fix, `uv run ruff check --fix .`, `uv run black .` and
+# changing any file (to fix, `uv run ruff check --fix .`, `uv run ruff format .` and
 # `pnpm --dir web format`), and aborts the commit at the first failure. The Python side runs
 # when the commit touches anything outside web/; the web side, when it touches web/. The
 # OpenAPI types check, the build, the end-to-end tests and the images stay in CI.
@@ -23,8 +23,8 @@ if [ -n "$python_side" ]; then
     echo "[pre-commit] ruff check..."
     uv run ruff check .
 
-    echo "[pre-commit] black --check..."
-    uv run black --check .
+    echo "[pre-commit] ruff format --check..."
+    uv run ruff format --check .
 
     echo "[pre-commit] mypy..."
     uv run mypy src

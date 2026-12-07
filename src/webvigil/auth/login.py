@@ -452,8 +452,7 @@ class Authenticator:
                 usable = [fld for fld in form.fields if fld.type in _USERNAME_TYPES]
             if not usable:
                 raise LoginFailedError(
-                    f"no username input in the login form ({_name_list(names)}); "
-                    "set username_field"
+                    f"no username input in the login form ({_name_list(names)}); set username_field"
                 )
             username = usable[-1].name  # the nearest one before the password
         return username, password

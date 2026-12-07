@@ -786,9 +786,9 @@ async def test_the_decoder_never_hands_the_engine_an_unpaired_surrogate() -> Non
         lambda text: CheckError(check_id=text, message="m", traceback="t").check_id,
         lambda text: CheckError(check_id="c", message=text, traceback="t").message,
         lambda text: CheckError(check_id="c", message="m", traceback=text).traceback,
-        lambda text: Technology(
-            name=text, version=None, detection=DetectionMethod.URI, source_url="u"
-        ).name,
+        lambda text: (
+            Technology(name=text, version=None, detection=DetectionMethod.URI, source_url="u").name
+        ),
         lambda text: make_result(warnings=[text]).warnings[0],
     ],
     ids=[

@@ -448,7 +448,7 @@ uv sync --all-extras
 uv run ruff check .
 
 # Check the formatting
-uv run black --check .
+uv run ruff format --check .
 
 # Check the types
 uv run mypy src

@@ -7,7 +7,7 @@ Thanks for your interest in improving WebVigil. By taking part you agree to foll
 
 WebVigil is managed with [uv](https://docs.astral.sh/uv/). `uv sync --all-extras` installs the
 project, the `web` extra (the tests and `mypy` need it) and the `dev` dependency group, which
-pins the tooling (`ruff`, `black`, `mypy`, `import-linter`) and the test-only libraries
+pins the tooling (`ruff`, `mypy`, `import-linter`) and the test-only libraries
 (`pytest*`, `starlette`, `jsonschema`, `trustme`) — each line in `pyproject.toml` says why it
 is there. `uv lock` only takes releases at least a week old, so a version published in the last
 seven days does not resolve yet; the CI installs with `uv sync --locked`, so commit `uv.lock`

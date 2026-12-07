@@ -55,8 +55,8 @@ The enforcement is about thirty lines of TOML in `pyproject.toml`. Two contracts
 2. **"CLI and web API do not import each other."** An independence contract between the two
    interface packages.
 
-Every pull request runs `lint-imports` as part of the quality gate, alongside `ruff`,
-`black`, `mypy`, and the test suite. The contract turns an architectural *intention* — "the
+Every pull request runs `lint-imports` as part of the quality gate, alongside `ruff` (lint and
+format), `mypy`, and the test suite. The contract turns an architectural *intention* — "the
 engine should be standalone" — into a mechanically checked *invariant*. Nobody has to
 remember it in code review, and it survives the refactor six months from now that would
 otherwise have quietly coupled two layers "just this once."

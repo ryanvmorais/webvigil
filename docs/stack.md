@@ -408,17 +408,22 @@ server-side field errors).
 
 ## Tooling
 
-### Ruff, Black, Mypy
+### Ruff, Mypy
 
 The Python quality gate, run in order. **Ruff** lints (it replaces Flake8 +
 isort + pyupgrade + more) and is near-instant; its `D` rules check the form of a
-docstring (a missing docstring does not fail the gate). **Black** formats
-(non-negotiable style, no bikeshedding). **Mypy** in `strict` mode checks types
-(`src` only — the tests are exercised by pytest).
+docstring (a missing docstring does not fail the gate). **Ruff** also formats
+(`ruff format`, a Black-compatible formatter), so one tool and one config in
+`pyproject.toml` cover lint and format, with one dev dependency fewer and a
+faster hook and CI. The project sets only the line length and the target
+version, both inherited from `[tool.ruff]`. Markdown is excluded from the
+formatter: the code blocks in `specs/` and `docs/` are reading sketches, with
+hand-aligned comments, and it would rewrite them. **Mypy** in `strict` mode
+checks types (`src` only — the tests are exercised by pytest).
 
-**Learn:** you mostly just run them (`uv run ruff check .`, `uv run black .`,
-`uv run mypy src`) and read the errors; the config is in `pyproject.toml`
-`[tool.*]`.
+**Learn:** you mostly just run them (`uv run ruff check .`,
+`uv run ruff format .`, `uv run mypy src`) and read the errors; the config is
+in `pyproject.toml` `[tool.*]`.
 
 ### import-linter
 

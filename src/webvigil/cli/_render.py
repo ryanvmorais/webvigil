@@ -207,8 +207,7 @@ def summary(
             )
         if file_upload:
             _console.print(
-                "[dim]File-upload testing: enabled — benign marker files were left on the "
-                "target[/]"
+                "[dim]File-upload testing: enabled — benign marker files were left on the target[/]"
             )
         if confirm_csrf:
             _console.print(

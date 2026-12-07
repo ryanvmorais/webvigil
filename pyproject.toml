@@ -4,7 +4,7 @@
 #   [project]                        metadata + engine/CLI runtime dependencies
 #   [project.optional-dependencies]  web    the Web API extra (uv sync --extra web)
 #   [dependency-groups] dev          lint / type / test tooling (installed by default)
-#   [tool.*]                         config for uv, ruff, black, mypy, import-linter, pytest
+#   [tool.*]                         config for uv, ruff, mypy, import-linter, pytest
 #
 # Exact versions of the whole graph (direct + transitive) are pinned in uv.lock
 # (`uv lock`); the lines below are lower-bound floors only.
@@ -97,7 +97,6 @@ Changelog = "https://github.com/ryanvmorais/webvigil/blob/main/CHANGELOG.md"
 dev = [
     # Lint / format / types (see the `webvigil` command list in CLAUDE.md).
     "ruff>=0.17.5",
-    "black>=26.10.1",
     "mypy>=2.4.1",
     # Architecture contract: `lint-imports` enforces engine purity (RNF-01 / ADR-1).
     "import-linter>=2.16",
@@ -196,10 +195,10 @@ convention = "google"
 # FastAPI's parameter markers are designed to be called in argument defaults.
 extend-immutable-calls = ["fastapi.Query", "fastapi.Path", "fastapi.Body", "fastapi.Header"]
 
-# --- Format (black) ---------------------------------------------------------
-[tool.black]
-line-length = 100
-target-version = ["py312"]
+# --- Format (ruff format) ----------------------------------------------------
+[tool.ruff.format]
+# Markdown stays as written: the code blocks in specs/ and docs/ are reading sketches.
+exclude = ["*.md"]
 
 # --- Types (mypy, strict) --------------------------------------------------
 [tool.mypy]
