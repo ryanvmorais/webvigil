@@ -464,14 +464,25 @@ workflow for an upload credential, so no token is stored anywhere, and the CLI i
 amd64 and arm64 (under QEMU), smoke-tested, scanned with **Trivy** and pushed to **GHCR**
 (`ghcr.io`) with signed build provenance and an SBOM.
 
+Two scheduled workflows watch for vulnerabilities published after a release, every Monday
+(and on demand). `.github/workflows/image-scan.yml` runs Trivy again, with the release gate
+(HIGH or CRITICAL with a fix available), against the image users actually pull
+(`ghcr.io/ryanvmorais/webvigil:latest`); a red run means a patch release.
+`.github/workflows/pip-audit.yml` runs **pip-audit** over the whole `uv.lock` (runtime, extras
+and dev groups), and `scripts/audit_severity.py` filters its report: it looks up each advisory's
+severity in the OSV API and fails only on high, critical or unknown severity, leaving low and
+moderate for the normal dependency update. The script uses the standard library only.
+
 **Why not** a stored PyPI token: if it leaks, anyone can upload as the project; the OIDC token
 lives for minutes and only works from this workflow. **Why not** Docker Hub: GHCR needs no extra
 account and takes the workflow's own `GITHUB_TOKEN`. Hatchling is the small default backend and has
-the readme hook.
+the readme hook. **Why not** plain `pip-audit` in CI: it exits with an error on any advisory and
+does not report severity, so every low-severity advisory would turn the weekly run red.
 
 **Learn:** `uv build`, [`docs/releasing.md`](releasing.md) (what the workflow expects and every release),
 `scripts/check-package.py` (what CI checks about the package), what a PyPI "pending publisher" is,
-and `gh attestation verify` for the image's provenance.
+`gh attestation verify` for the image's provenance, and how `uvx pip-audit` and `trivy image` are
+run and read (the two weekly workflows above).
 
 ### Playwright — Web UI end-to-end
 
