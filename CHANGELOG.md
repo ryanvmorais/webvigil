@@ -11,6 +11,13 @@ first release and contains `v0.1` to `v0.20`, and `v0.21` (the HAR import) and `
 
 ## [Unreleased]
 
+### Changed
+
+- The vendored Retire.js database is refreshed to 2026-12-08 (#430): 79 libraries and 547
+  advisories, up from 75 and 483 in the copy of 2026-09-06. The dependency checks know the
+  advisories published since then, and a scan or `webvigil version` no longer warns that the
+  advisory data is more than 90 days old.
+
 ## [1.9.2] - 2026-12-08
 
 A patch release that rebuilds the container image with Debian's OpenSSL update and fixes
