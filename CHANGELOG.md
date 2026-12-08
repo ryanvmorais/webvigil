@@ -13,7 +13,7 @@ first release and contains `v0.1` to `v0.20`, and `v0.21` (the HAR import) and `
 
 ## [1.9.2] - 2026-12-08
 
-A patch release that rebuilds the container image with Debian's OpenSSL security update and fixes
+A patch release that rebuilds the container image with Debian's OpenSSL update and fixes
 how the dashboard shows a failed scan, an open finding and the focus in high contrast. It is
 backward compatible with [docs/stability.md](docs/stability.md): no CLI option, exit code,
 configuration key, check id or JSON report field changes.
@@ -28,10 +28,10 @@ configuration key, check id or JSON report field changes.
 - The small buttons of the dashboard (the nav, Log out, Preview report, Report, Delete) use the
   14 px text of the rest of the dashboard instead of 12 px (#418).
 - The README title shows the logo in white on a slate square, the colour of the WebVigil site and
-  dashboard.
+  dashboard (#408).
 - The README shows the dashboard as a short animation, from a scan's findings through a search and
   a minimum severity to a finding opened on its evidence, with a still image for readers who
-  prefer reduced motion.
+  prefer reduced motion (#409).
 - The Confidence column of a scan's findings shows the level alone ("High"), under the header that
   names it, instead of "High confidence" on every row; a screen reader still hears the whole
   phrase (#416).
@@ -66,10 +66,9 @@ configuration key, check id or JSON report field changes.
 
 ### Security
 
-- **The container image carries OpenSSL 3.5.10 from Debian's security updates**, up from 3.5.9 in
-  the 1.9.1 image. It fixes CVE-2026-107494 and CVE-2026-124709, two high-severity
-  denial-of-service flaws in OpenSSL's QUIC code. The fix is in the image alone: the Python
-  package does not change for it.
+- **The container image carries Debian's OpenSSL 3.5.10**, up from 3.5.9 in the 1.9.1 image. It
+  fixes CVE-2026-107494 and CVE-2026-124709, two high-severity denial-of-service flaws in
+  OpenSSL's QUIC code. The fix is in the image alone: the Python package does not change for it.
 
 ## [1.9.1] - 2026-11-29
 
