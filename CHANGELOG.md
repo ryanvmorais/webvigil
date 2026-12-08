@@ -11,6 +11,13 @@ first release and contains `v0.1` to `v0.20`, and `v0.21` (the HAR import) and `
 
 ## [Unreleased]
 
+## [1.9.2] - 2026-12-08
+
+A patch release that rebuilds the container image with Debian's OpenSSL security update and fixes
+how the dashboard shows a failed scan, an open finding and the focus in high contrast. It is
+backward compatible with [docs/stability.md](docs/stability.md): no CLI option, exit code,
+configuration key, check id or JSON report field changes.
+
 ### Changed
 
 - A failed scan opens with a notice under its title: the reason, and that a failed scan has no
@@ -28,6 +35,12 @@ first release and contains `v0.1` to `v0.20`, and `v0.21` (the HAR import) and `
 - The Confidence column of a scan's findings shows the level alone ("High"), under the header that
   names it, instead of "High confidence" on every row; a screen reader still hears the whole
   phrase (#416).
+- The container image starts from the current digest of `python:3.15-slim` (#422), and the locked
+  dependencies move to their latest releases older than seven days. The container image gets
+  Typer 0.29.3 and `packaging` 26.4 (#424), and the dashboard image of the Docker Compose stack
+  gets TanStack Query 5.108.4, the React Hook Form resolvers 7.0.9 and Lucide 1.84.0 (#425). The
+  package's dependency ranges do not change: an install from PyPI resolves the same ranges as
+  before.
 
 ### Fixed
 
@@ -50,6 +63,13 @@ first release and contains `v0.1` to `v0.20`, and `v0.21` (the HAR import) and `
   between them, so a finger no longer hits the neighbour.
 - On a phone, the Target field of the new-scan form opens the URL keyboard, and a CWE link no
   longer breaks at the hyphen (#416).
+
+### Security
+
+- **The container image carries OpenSSL 3.5.10 from Debian's security updates**, up from 3.5.9 in
+  the 1.9.1 image. It fixes CVE-2026-107494 and CVE-2026-124709, two high-severity
+  denial-of-service flaws in OpenSSL's QUIC code. The fix is in the image alone: the Python
+  package does not change for it.
 
 ## [1.9.1] - 2026-11-29
 
@@ -1262,7 +1282,8 @@ confirmed against a per-request baseline)
 - A security policy with private vulnerability reporting, a code of conduct, and the
   [stability policy](docs/stability.md).
 
-[Unreleased]: https://github.com/ryanvmorais/webvigil/compare/v1.9.1...HEAD
+[Unreleased]: https://github.com/ryanvmorais/webvigil/compare/v1.9.2...HEAD
+[1.9.2]: https://github.com/ryanvmorais/webvigil/compare/v1.9.1...v1.9.2
 [1.9.1]: https://github.com/ryanvmorais/webvigil/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/ryanvmorais/webvigil/compare/v1.8.2...v1.9.0
 [1.8.2]: https://github.com/ryanvmorais/webvigil/compare/v1.8.1...v1.8.2
