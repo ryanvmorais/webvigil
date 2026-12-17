@@ -40,7 +40,7 @@ _NAME = re.compile(r"\bRyan\b")
 _PERSONAL_COMMAND = re.compile(
     r"(?<![\w/.-])/(spec|idioma|estilo-arquivos|fechar-sessao|revisar-dependabot"
     r"|nova-interface|stack|novo-projeto|preparar-release|qualidade(?:-python)?"
-    r"|limpar-branches|enxugar-memoria|atualizar-[a-z]+|auditoria-[a-z]+)"
+    r"|limpar-branches|retrospectiva|atualizar-[a-z]+|auditoria-[a-z]+|enxugar-[a-z]+)"
     r"(?![\w-])"
 )
 
@@ -161,6 +161,8 @@ _EVERY_COMMAND = [
     "qualidade-python",
     "limpar-branches",
     "enxugar-memoria",
+    "enxugar-skill",
+    "retrospectiva",
     "auditoria-testes",
     "auditoria-seguranca",
     "auditoria-impessoalidade",
