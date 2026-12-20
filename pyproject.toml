@@ -96,10 +96,10 @@ Changelog = "https://github.com/ryanvmorais/webvigil/blob/main/CHANGELOG.md"
 [dependency-groups]
 dev = [
     # Lint / format / types (see the `webvigil` command list in CLAUDE.md).
-    "ruff>=0.17.5",
+    "ruff>=0.17.7",
     "mypy>=2.4.1",
     # Architecture contract: `lint-imports` enforces engine purity (RNF-01 / ADR-1).
-    "import-linter>=2.16",
+    "import-linter>=2.17",
     # Test runner and helpers.
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
