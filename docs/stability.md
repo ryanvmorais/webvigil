@@ -6,7 +6,7 @@ release is described in the [changelog](../CHANGELOG.md).
 
 | Release | What it may contain |
 |---|---|
-| **Patch** (`1.0.x`) | Bug fixes, false-positive and false-negative fixes, documentation. |
+| **Patch** (`1.0.x`) | Bug fixes, false-positive and false-negative fixes, refreshed bundled data (the Retire.js advisory database, the Public Suffix List), documentation. |
 | **Minor** (`1.x.0`) | New checks, flags, configuration keys and report fields; detector improvements; tuned defaults (see below); everything backward compatible with the promise on this page. |
 | **Major** (`x.0.0`) | A change that breaks something promised below. Always listed under **Breaking** in the changelog. |
 
@@ -28,9 +28,12 @@ saved file:
 
 ## What may change in a minor or patch release
 
-- **Detection.** New checks and better detectors can **add findings** to a scan of the same
-  target, and false-positive fixes can remove them. A build that must not change between
-  releases should pin the version (for example `~=1.0`) and read the changelog before moving.
+- **Detection.** New checks and better detectors (in a minor release), false-negative fixes and
+  refreshed advisory data (in a patch release too) can **add findings** to a scan of the same
+  target or raise the severity of one, and false-positive fixes can remove them. Any of these
+  can change the exit code of a `--fail-on` run. A build that must not change between releases
+  should pin the exact version (`webvigil==X.Y.Z`, or the image tag `X.Y.Z`) and read the
+  changelog before moving.
 - **Default severity** of a check. It decides which findings reach `--fail-on`, so it is always
   announced in the changelog, but it is not treated as a breaking change.
 - **Tuned defaults**, such as request budgets, page caps and timeouts. These are listed in the
