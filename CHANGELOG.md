@@ -20,7 +20,8 @@ first release and contains `v0.1` to `v0.20`, and `v0.21` (the HAR import) and `
 - The locked dependencies move to their latest releases older than seven days. The container
   image gets httpx2 and httpcore2 2.18.1, idna 3.22 and annotated-doc 0.0.7, and the Web API of the
   Docker Compose stack also gets SQLAlchemy 2.1.10, PyYAML 6.0.4, OpenTelemetry API 1.46.1 and
-  uvloop 0.24.0. Uvicorn stays on 0.54, as the 0.x minor can change behavior. Only the lockfile
+  uvloop 0.24.0, and both get Uvicorn 0.56 (up from 0.54, with the 0.x minor held below 0.57
+  until it is seven days old). Only the lockfile
   changed: an install from PyPI resolves the same ranges as before.
 - The dashboard of the Docker Compose stack moves its locked dependencies to their latest
   releases older than seven days: `@hookform/resolvers` 7.0.16 and the patch releases of the
