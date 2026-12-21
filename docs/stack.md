@@ -67,7 +67,7 @@ of a package on disk, hard-linked into each project), and its lockfile
 **Learn:** `pnpm install`, `pnpm <script>` (runs a `package.json` script),
 `pnpm dlx` (run a package without installing), the `dependencies` vs
 `devDependencies` split, and the `overrides` key of `pnpm-workspace.yaml` (force a
-transitive version — used here to patch `brace-expansion`, `js-yaml`, `minimatch` and
+transitive version — used here to patch `brace-expansion`, `js-yaml` and
 `source-map-js`; pnpm 12 ignores the old `pnpm` field of `package.json`). The same file's
 `minimumReleaseAge` is the one-week cooldown before a new release resolves.
 
