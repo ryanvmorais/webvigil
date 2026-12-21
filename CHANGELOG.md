@@ -11,22 +11,39 @@ first release and contains `v0.1` to `v0.20`, and `v0.21` (the HAR import) and `
 
 ## [Unreleased]
 
+## [1.9.3] - 2026-12-21
+
+A patch release that rebuilds the container image with Debian's update of the shadow tools and
+refreshes the vendored Retire.js database and the locked dependencies. It is backward compatible
+with [docs/stability.md](docs/stability.md): no CLI option, exit code, configuration key, check
+id or JSON report field changes.
+
 ### Changed
 
 - The vendored Retire.js database is refreshed to 2026-12-08 (#430): 79 libraries and 547
   advisories, up from 75 and 483 in the copy of 2026-09-06. The dependency checks know the
   advisories published since then, and a scan or `webvigil version` no longer warns that the
-  advisory data is more than 90 days old.
+  advisory data is more than 90 days old. A scan of the same target can report a vulnerable
+  library it did not report before, or a higher severity for one it did, which can change the
+  exit code of a `--fail-on` run; the fingerprints of existing findings do not change.
 - The locked dependencies move to their latest releases older than seven days. The container
-  image gets httpx2 and httpcore2 2.18.1, idna 3.22 and annotated-doc 0.0.7, and the Web API of the
-  Docker Compose stack also gets SQLAlchemy 2.1.10, PyYAML 6.0.4, OpenTelemetry API 1.46.1 and
-  uvloop 0.24.0, and both get Uvicorn 0.56 (up from 0.54, with the 0.x minor held below 0.57
-  until it is seven days old). Only the lockfile
+  image gets cryptography 51.0.1 (#433), httpx2 and httpcore2 2.18.1, idna 3.22 and annotated-doc
+  0.0.7, and the Web API of the Docker Compose stack also gets FastAPI 0.168.0 (#432, #438),
+  Uvicorn 0.56 (up from 0.54, with the 0.x minor held below 0.57 until it is seven days old),
+  SQLAlchemy 2.1.10, PyYAML 6.0.4, OpenTelemetry API 1.46.1 and uvloop 0.24.0. Only the lockfile
   changed: an install from PyPI resolves the same ranges as before.
 - The dashboard of the Docker Compose stack moves its locked dependencies to their latest
-  releases older than seven days: `@hookform/resolvers` 7.0.16 and the patch releases of the
-  Babel and browser-data packages that the Next.js build uses. The development tools (ESLint,
-  typescript-eslint, Vite, Prettier) move too and are not part of the image. No page changes.
+  releases older than seven days: Next.js 16.5.1, TanStack Query 5.108.7, React Hook Form 7.93.0
+  and its resolvers 7.0.16, Lucide 1.91.0, `tailwind-merge` 3.7.3, the patch releases of the Radix
+  UI primitives (#435, #439), and the patch releases of the Babel and browser-data packages that
+  the Next.js build uses. The development tools (ESLint, typescript-eslint, Vite, Prettier,
+  Playwright) move too and are not part of the image. No page changes.
+
+### Security
+
+- **The container image carries Debian's shadow 4.17.5** (`passwd` and `login.defs`), up from
+  4.17.4 in the 1.9.2 image. It fixes CVE-2026-150246, a high-severity flaw in the shadow tools.
+  The fix is in the image alone: the Python package does not change for it.
 
 ## [1.9.2] - 2026-12-08
 
@@ -1298,7 +1315,8 @@ confirmed against a per-request baseline)
 - A security policy with private vulnerability reporting, a code of conduct, and the
   [stability policy](docs/stability.md).
 
-[Unreleased]: https://github.com/ryanvmorais/webvigil/compare/v1.9.2...HEAD
+[Unreleased]: https://github.com/ryanvmorais/webvigil/compare/v1.9.3...HEAD
+[1.9.3]: https://github.com/ryanvmorais/webvigil/compare/v1.9.2...v1.9.3
 [1.9.2]: https://github.com/ryanvmorais/webvigil/compare/v1.9.1...v1.9.2
 [1.9.1]: https://github.com/ryanvmorais/webvigil/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/ryanvmorais/webvigil/compare/v1.8.2...v1.9.0
