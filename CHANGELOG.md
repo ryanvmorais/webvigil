@@ -22,6 +22,10 @@ first release and contains `v0.1` to `v0.20`, and `v0.21` (the HAR import) and `
   Docker Compose stack also gets SQLAlchemy 2.1.10, PyYAML 6.0.4, OpenTelemetry API 1.46.1 and
   uvloop 0.24.0. Uvicorn stays on 0.54, as the 0.x minor can change behavior. Only the lockfile
   changed: an install from PyPI resolves the same ranges as before.
+- The dashboard of the Docker Compose stack moves its locked dependencies to their latest
+  releases older than seven days: `@hookform/resolvers` 7.0.16 and the patch releases of the
+  Babel and browser-data packages that the Next.js build uses. The development tools (ESLint,
+  typescript-eslint, Vite, Prettier) move too and are not part of the image. No page changes.
 
 ## [1.9.2] - 2026-12-08
 
